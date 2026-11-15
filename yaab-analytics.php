@@ -2,25 +2,32 @@
 /**
  * Plugin Name: Yaab Analytics
  * Plugin URI: https://yaab.fr
- * Description: Intégrez automatiquement et en 1 clic le script de suivi Yaab Analytics sur votre site WordPress pour tracker vos boutons, formulaires et statistiques sans coder.
- * Version: 1.0.0
+ * Description: Add the Yaab tracking script to your WordPress site in one step, and open your Yaab dashboard (statistics, clicks, heatmap, funnels) straight from the WordPress menu.
+ * Version: 1.1.0
+ * Requires at least: 5.0
+ * Requires PHP: 7.4
  * Author: Yaab
  * Author URI: https://yaab.fr
  * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: yaab-analytics
+ * Domain Path: /languages
  */
 
-// Si ce fichier est appelé directement, on l'interrompt.
+// Stop here if the file is called directly.
 if (!defined('WPINC')) {
     die;
 }
 
-// Ces valeurs sont remplacées dans le ZIP téléchargé depuis le dashboard Yaab.
+define('YAAB_ANALYTICS_VERSION', '1.1.0');
+define('YAAB_ANALYTICS_APP_URL', 'https://yaab.fr');
+
+// These values are replaced in the ZIP downloaded from the Yaab dashboard.
 if (!defined('YAAB_ANALYTICS_DEFAULT_TRACKING_CODE')) {
     define('YAAB_ANALYTICS_DEFAULT_TRACKING_CODE', ''); // YAAB_PACKAGE_TRACKING_CODE
 }
 if (!defined('YAAB_ANALYTICS_DEFAULT_SERVER_URL')) {
-    define('YAAB_ANALYTICS_DEFAULT_SERVER_URL', 'https://t.yaab.fr'); // YAAB_PACKAGE_SERVER_URL
+    define('YAAB_ANALYTICS_DEFAULT_SERVER_URL', ''); // YAAB_PACKAGE_SERVER_URL
 }
 
 function yaab_analytics_default_tracking_code() {
@@ -31,21 +38,59 @@ function yaab_analytics_default_server_url() {
     return YAAB_ANALYTICS_DEFAULT_SERVER_URL;
 }
 
+/**
+ * Translations: the plugin is written in English, a French translation is bundled.
+ */
+function yaab_analytics_load_textdomain() {
+    load_plugin_textdomain('yaab-analytics', false, dirname(plugin_basename(__FILE__)) . '/languages');
+}
+add_action('init', 'yaab_analytics_load_textdomain');
+
+/**
+ * The ZIP values only live in this file: an update from wordpress.org would erase
+ * them. They are therefore saved in the database as soon as possible.
+ */
+function yaab_analytics_store_package_defaults() {
+    $defaults = array(
+        'yaab_tracking_code' => yaab_analytics_default_tracking_code(),
+        'yaab_server_url'    => yaab_analytics_default_server_url(),
+    );
+
+    foreach ($defaults as $option => $value) {
+        if ($value !== '' && get_option($option, false) === false) {
+            add_option($option, $value);
+        }
+    }
+}
+register_activation_hook(__FILE__, 'yaab_analytics_store_package_defaults');
+add_action('init', 'yaab_analytics_store_package_defaults');
+
 function yaab_analytics_sanitize_tracking_code($value) {
-    $value = sanitize_text_field($value);
+    $value = is_string($value) ? sanitize_text_field($value) : '';
+
+    // An empty field turns tracking off.
+    if ($value === '') {
+        return '';
+    }
 
     if (preg_match('/\A[A-Za-z0-9_-]{20,128}\z/', $value)) {
         return $value;
     }
 
-    add_settings_error('yaab_tracking_code', 'invalid_tracking_code', 'Le code de suivi Yaab est invalide.');
+    add_settings_error('yaab_tracking_code', 'invalid_tracking_code', __('The Yaab tracking code is invalid.', 'yaab-analytics'));
 
     return get_option('yaab_tracking_code', yaab_analytics_default_tracking_code());
 }
 
 function yaab_analytics_sanitize_server_url($value) {
-    $url = esc_url_raw(trim($value), array('https'));
-    $parts = $url ? parse_url($url) : false;
+    $value = is_string($value) ? trim($value) : '';
+
+    if ($value === '') {
+        return '';
+    }
+
+    $url = esc_url_raw($value, array('https'));
+    $parts = $url ? wp_parse_url($url) : false;
     $host = is_array($parts) && isset($parts['host']) ? strtolower($parts['host']) : '';
     $is_yaab_host = $host === 'yaab.fr' || ($host !== '' && substr($host, -8) === '.yaab.fr');
 
@@ -53,13 +98,13 @@ function yaab_analytics_sanitize_server_url($value) {
         return untrailingslashit($url);
     }
 
-    add_settings_error('yaab_server_url', 'invalid_server_url', 'Le collecteur doit utiliser une adresse HTTPS officielle Yaab.');
+    add_settings_error('yaab_server_url', 'invalid_server_url', __('The collector must use an official Yaab HTTPS address.', 'yaab-analytics'));
 
     return get_option('yaab_server_url', yaab_analytics_default_server_url());
 }
 
 /**
- * Enregistrement des réglages du plugin dans WordPress.
+ * Register the plugin settings.
  */
 function yaab_analytics_register_settings() {
     register_setting('yaab_analytics_options_group', 'yaab_tracking_code', array(
@@ -77,113 +122,271 @@ function yaab_analytics_register_settings() {
 add_action('admin_init', 'yaab_analytics_register_settings');
 
 /**
- * Ajout d'une page de configuration dans le menu Réglages de l'administration.
+ * Pages of the Yaab dashboard reachable from WordPress. They open on yaab.fr, in
+ * the site the user last selected there.
+ */
+function yaab_analytics_dashboard_links() {
+    return array(
+        'dashboard' => array(__('Statistics', 'yaab-analytics'),  '/dashboard',          __('Visitors, pages, traffic sources.', 'yaab-analytics')),
+        'clicks'    => array(__('Clicks', 'yaab-analytics'),      '/dashboard/clics',    __('Buttons and links your visitors click.', 'yaab-analytics')),
+        'heatmap'   => array(__('Heatmap', 'yaab-analytics'),     '/dashboard/heatmap',  __('Where visitors click and scroll.', 'yaab-analytics')),
+        'funnels'   => array(__('Funnels', 'yaab-analytics'),     '/dashboard/funnels',  __('Where visitors leave before converting.', 'yaab-analytics')),
+        'studio'    => array(__('Tracking studio', 'yaab-analytics'), '/dashboard/studio', __('Choose what to track, without code.', 'yaab-analytics')),
+    );
+}
+
+function yaab_analytics_app_url($path = '') {
+    return esc_url(YAAB_ANALYTICS_APP_URL . $path);
+}
+
+function yaab_analytics_is_active() {
+    return get_option('yaab_tracking_code', yaab_analytics_default_tracking_code()) !== ''
+        && get_option('yaab_server_url', yaab_analytics_default_server_url()) !== '';
+}
+
+/**
+ * "Yaab" menu in the WordPress administration: connection page, plus direct
+ * shortcuts to the Yaab dashboard that open in a new tab.
  */
 function yaab_analytics_add_admin_menu() {
-    add_options_page(
-        'Yaab Analytics',
-        'Yaab Analytics',
+    add_menu_page(
+        __('Yaab Analytics', 'yaab-analytics'),
+        __('Yaab', 'yaab-analytics'),
+        'manage_options',
+        'yaab-analytics',
+        'yaab_analytics_options_page',
+        'dashicons-chart-area',
+        58
+    );
+
+    add_submenu_page(
+        'yaab-analytics',
+        __('Yaab Analytics', 'yaab-analytics'),
+        __('Connection', 'yaab-analytics'),
         'manage_options',
         'yaab-analytics',
         'yaab_analytics_options_page'
     );
+
+    // External links: added straight to the menu array, WordPress has no API for them.
+    global $submenu;
+    foreach (yaab_analytics_dashboard_links() as $link) {
+        $submenu['yaab-analytics'][] = array(
+            $link[0] . ' <span aria-hidden="true">&#8599;</span>',
+            'manage_options',
+            YAAB_ANALYTICS_APP_URL . $link[1],
+        );
+    }
 }
 add_action('admin_menu', 'yaab_analytics_add_admin_menu');
 
 /**
- * Ajoute un lien direct "Réglages" dans la liste des extensions WordPress
+ * External menu entries open in a new tab.
  */
-function yaab_analytics_add_settings_link($links) {
-    $settings_link = '<a href="options-general.php?page=yaab-analytics" style="font-weight: bold;">Réglages</a>';
-    array_unshift($links, $settings_link);
-    return $links;
+function yaab_analytics_admin_footer() {
+    ?>
+    <script>
+    document.querySelectorAll('#adminmenu a[href^="<?php echo esc_js(YAAB_ANALYTICS_APP_URL); ?>/"]').forEach(function (a) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    });
+    </script>
+    <?php
 }
-$plugin_basename = plugin_basename(__FILE__);
-add_filter("plugin_action_links_{$plugin_basename}", 'yaab_analytics_add_settings_link');
+add_action('admin_footer', 'yaab_analytics_admin_footer');
 
 /**
- * Rendu HTML de la page de configuration WordPress.
+ * Shortcut links in the plugins list.
+ */
+function yaab_analytics_add_settings_link($links) {
+    array_unshift(
+        $links,
+        sprintf('<a href="%s" style="font-weight: bold;">%s</a>', esc_url(admin_url('admin.php?page=yaab-analytics')), esc_html__('Settings', 'yaab-analytics')),
+        sprintf('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', yaab_analytics_app_url('/dashboard'), esc_html__('Open Yaab', 'yaab-analytics'))
+    );
+    return $links;
+}
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'yaab_analytics_add_settings_link');
+
+/**
+ * "Yaab" shortcut in the top admin bar.
+ */
+function yaab_analytics_admin_bar($bar) {
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $bar->add_node(array(
+        'id'    => 'yaab-analytics',
+        'title' => '<span class="ab-icon dashicons-chart-area" style="font-family:dashicons;top:2px;"></span> ' . esc_html__('Yaab', 'yaab-analytics'),
+        'href'  => YAAB_ANALYTICS_APP_URL . '/dashboard',
+        'meta'  => array('target' => '_blank', 'rel' => 'noopener noreferrer', 'title' => __('Open my Yaab dashboard', 'yaab-analytics')),
+    ));
+}
+add_action('admin_bar_menu', 'yaab_analytics_admin_bar', 90);
+
+/**
+ * Connection page.
  */
 function yaab_analytics_options_page() {
     if (!current_user_can('manage_options')) {
         return;
     }
+    $active = yaab_analytics_is_active();
     ?>
     <div class="wrap">
         <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
-        <p>Entrez vos identifiants Yaab ci-dessous pour connecter automatiquement votre site WordPress à votre console de suivi.</p>
+
+        <div class="notice <?php echo $active ? 'notice-success' : 'notice-warning'; ?> inline">
+            <p>
+                <?php if ($active) : ?>
+                    <strong><?php esc_html_e('Tracking is active.', 'yaab-analytics'); ?></strong>
+                    <?php esc_html_e('The Yaab script is loaded on every page of your site.', 'yaab-analytics'); ?>
+                <?php else : ?>
+                    <strong><?php esc_html_e('Tracking is not active yet.', 'yaab-analytics'); ?></strong>
+                    <?php esc_html_e('Enter your tracking code and collector URL below. Nothing is added to your site until then.', 'yaab-analytics'); ?>
+                <?php endif; ?>
+            </p>
+        </div>
+
+        <p>
+            <a class="button button-primary button-hero" href="<?php echo yaab_analytics_app_url('/dashboard'); ?>" target="_blank" rel="noopener noreferrer">
+                <?php esc_html_e('Open my Yaab dashboard', 'yaab-analytics'); ?> &#8599;
+            </a>
+            <?php if (!$active) : ?>
+                <a class="button button-hero" href="<?php echo yaab_analytics_app_url('/tarifs'); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php esc_html_e('Create a Yaab account', 'yaab-analytics'); ?> &#8599;
+                </a>
+            <?php endif; ?>
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:900px;margin:18px 0 26px;">
+            <?php foreach (yaab_analytics_dashboard_links() as $link) : ?>
+                <a href="<?php echo yaab_analytics_app_url($link[1]); ?>" target="_blank" rel="noopener noreferrer"
+                   style="display:block;background:#fff;border:1px solid #c3c4c7;border-radius:6px;padding:14px 16px;text-decoration:none;color:#1d2327;">
+                    <strong style="display:block;font-size:14px;"><?php echo esc_html($link[0]); ?> &#8599;</strong>
+                    <span style="color:#646970;"><?php echo esc_html($link[2]); ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+
+        <h2><?php esc_html_e('Connection', 'yaab-analytics'); ?></h2>
+        <p><?php esc_html_e('Copy the tracking code and the collector URL shown in your Yaab dashboard (site settings). If you downloaded this plugin from your dashboard, they are already filled in.', 'yaab-analytics'); ?></p>
 
         <form action="options.php" method="post">
-            <?php
-            settings_fields('yaab_analytics_options_group');
-            do_settings_sections('yaab-analytics');
-            ?>
+            <?php settings_fields('yaab_analytics_options_group'); ?>
             <table class="form-table" role="presentation">
                 <tr>
                     <th scope="row">
-                        <label for="yaab_tracking_code">Code de suivi (Tracking Code)</label>
+                        <label for="yaab_tracking_code"><?php esc_html_e('Tracking code', 'yaab-analytics'); ?></label>
                     </th>
                     <td>
-                        <input 
-                            type="text" 
-                            name="yaab_tracking_code" 
-                            id="yaab_tracking_code" 
+                        <input
+                            type="text"
+                            name="yaab_tracking_code"
+                            id="yaab_tracking_code"
                             value="<?php echo esc_attr(get_option('yaab_tracking_code', yaab_analytics_default_tracking_code())); ?>"
-                            class="regular-text" 
-                            placeholder="ex: yaab_a1b2c3d4..."
-                            required
+                            class="regular-text"
+                            placeholder="<?php echo esc_attr__('e.g. a1b2c3d4…', 'yaab-analytics'); ?>"
                         />
-                        <p class="description">Vous trouverez ce code sur votre Dashboard Yaab dans les réglages de votre site.</p>
+                        <p class="description"><?php esc_html_e('Found in your Yaab dashboard, in your site settings. Leave empty to turn tracking off.', 'yaab-analytics'); ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row">
-                        <label for="yaab_server_url">URL du collecteur (Server URL)</label>
+                        <label for="yaab_server_url"><?php esc_html_e('Collector URL', 'yaab-analytics'); ?></label>
                     </th>
                     <td>
-                        <input 
-                            type="url" 
-                            name="yaab_server_url" 
-                            id="yaab_server_url" 
+                        <input
+                            type="url"
+                            name="yaab_server_url"
+                            id="yaab_server_url"
                             value="<?php echo esc_url(get_option('yaab_server_url', yaab_analytics_default_server_url())); ?>"
-                            class="regular-text" 
-                            placeholder="<?php echo esc_attr(yaab_analytics_default_server_url()); ?>"
-                            required
+                            class="regular-text"
+                            placeholder="https://t.yaab.fr"
                         />
-                        <p class="description">L'adresse HTTPS du collecteur Yaab affecté à votre site.</p>
+                        <p class="description"><?php esc_html_e('The HTTPS address of the Yaab collector assigned to your site.', 'yaab-analytics'); ?></p>
                     </td>
                 </tr>
             </table>
 
-            <?php submit_button('Enregistrer les modifications'); ?>
+            <?php submit_button(__('Save changes', 'yaab-analytics')); ?>
         </form>
+
+        <p style="color:#646970;">
+            <?php
+            printf(
+                /* translators: 1: link to the Yaab terms, 2: link to the Yaab privacy policy */
+                esc_html__('Yaab is an external service operated by the plugin author. See the %1$s and the %2$s.', 'yaab-analytics'),
+                '<a href="' . yaab_analytics_app_url('/cgv') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('terms of service', 'yaab-analytics') . '</a>',
+                '<a href="' . yaab_analytics_app_url('/confidentialite') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('privacy policy', 'yaab-analytics') . '</a>'
+            );
+            ?>
+        </p>
     </div>
     <?php
 }
 
 /**
- * Injection du script de suivi dans la balise <head> du site WordPress (uniquement sur le front-end).
+ * Suggested text for the site's privacy policy (Settings > Privacy).
  */
-function yaab_analytics_inject_script() {
-    // Ne pas injecter dans l'administration ou sur la page de connexion
-    if (is_admin() || is_user_logged_in() && current_user_can('manage_options') && is_customize_preview()) {
+function yaab_analytics_privacy_policy_content() {
+    if (!function_exists('wp_add_privacy_policy_content')) {
+        return;
+    }
+
+    wp_add_privacy_policy_content(
+        'Yaab Analytics',
+        wp_kses_post(
+            '<p>' . __('This site measures its audience with Yaab (https://yaab.fr). When you visit a page, your browser sends the page viewed, the traffic source, the clicks on tracked elements, your device type, browser, language, approximate location and pseudonymous visitor and session identifiers to a Yaab server. These identifiers are stored in your browser (localStorage).', 'yaab-analytics') . '</p>'
+        )
+    );
+}
+add_action('admin_init', 'yaab_analytics_privacy_policy_content');
+
+/**
+ * Load the Yaab tracking script on the front end, once the code and collector are set.
+ */
+function yaab_analytics_enqueue_script() {
+    if (is_customize_preview()) {
         return;
     }
 
     $tracking_code = get_option('yaab_tracking_code', yaab_analytics_default_tracking_code());
     $server_url    = get_option('yaab_server_url', yaab_analytics_default_server_url());
 
-    if (empty($tracking_code)) {
+    if (empty($tracking_code) || empty($server_url)) {
         return;
     }
 
-    // Nettoyer les variables
-    $tracking_code_esc = esc_attr($tracking_code);
-    $server_url_esc    = esc_url($server_url);
-
-    // Injection du script de suivi Yaab
-    echo "\n<!-- Yaab Analytics WordPress Plugin -->\n";
-    echo "<script defer src=\"https://yaab.fr/v1/track.min.js\" id=\"hoosh-main\" data-id=\"{$tracking_code_esc}\" data-server-url=\"{$server_url_esc}\"></script>\n";
-    echo "<!-- End Yaab Analytics -->\n\n";
+    wp_enqueue_script('yaab-analytics', 'https://yaab.fr/v1/track.min.js', array(), YAAB_ANALYTICS_VERSION, false);
 }
-add_action('wp_head', 'yaab_analytics_inject_script');
+add_action('wp_enqueue_scripts', 'yaab_analytics_enqueue_script');
+
+/**
+ * The script reads its tracking code and collector from its own tag attributes.
+ */
+function yaab_analytics_script_attributes($tag, $handle) {
+    if ($handle !== 'yaab-analytics') {
+        return $tag;
+    }
+
+    $attributes = sprintf(
+        'defer id="hoosh-main" data-id="%s" data-server-url="%s" src=',
+        esc_attr(get_option('yaab_tracking_code', yaab_analytics_default_tracking_code())),
+        esc_url(get_option('yaab_server_url', yaab_analytics_default_server_url()))
+    );
+
+    // WordPress sets its own id: the script expects its own.
+    $tag = preg_replace('/\sid=(["\'])yaab-analytics-js\1/', '', $tag);
+
+    // A literal replacement: a "$" in the address must not be read as a back-reference.
+    $position = strpos($tag, ' src=');
+
+    if ($position === false) {
+        return $tag;
+    }
+
+    return substr_replace($tag, ' ' . $attributes, $position, strlen(' src='));
+}
+add_filter('script_loader_tag', 'yaab_analytics_script_attributes', 10, 2);

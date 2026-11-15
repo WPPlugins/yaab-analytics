@@ -1,0 +1,114 @@
+# French translation of Yaab Analytics.
+msgid ""
+msgstr ""
+"Project-Id-Version: Yaab Analytics 1.1.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "The Yaab tracking code is invalid."
+msgstr "Le code de suivi Yaab est invalide."
+
+msgid "The collector must use an official Yaab HTTPS address."
+msgstr "Le collecteur doit utiliser une adresse HTTPS officielle Yaab."
+
+msgid "Statistics"
+msgstr "Statistiques"
+
+msgid "Visitors, pages, traffic sources."
+msgstr "Visiteurs, pages, sources de trafic."
+
+msgid "Clicks"
+msgstr "Clics"
+
+msgid "Buttons and links your visitors click."
+msgstr "Les boutons et liens sur lesquels vos visiteurs cliquent."
+
+msgid "Heatmap"
+msgstr "Heatmap"
+
+msgid "Where visitors click and scroll."
+msgstr "Où vos visiteurs cliquent et jusqu’où ils défilent."
+
+msgid "Funnels"
+msgstr "Entonnoirs"
+
+msgid "Where visitors leave before converting."
+msgstr "À quelle étape vos visiteurs partent avant de convertir."
+
+msgid "Tracking studio"
+msgstr "Studio de suivi"
+
+msgid "Choose what to track, without code."
+msgstr "Choisissez quoi suivre, sans code."
+
+msgid "Yaab Analytics"
+msgstr "Yaab Analytics"
+
+msgid "Yaab"
+msgstr "Yaab"
+
+msgid "Connection"
+msgstr "Connexion"
+
+msgid "Settings"
+msgstr "Réglages"
+
+msgid "Open Yaab"
+msgstr "Ouvrir Yaab"
+
+msgid "Open my Yaab dashboard"
+msgstr "Ouvrir mon dashboard Yaab"
+
+msgid "Tracking is active."
+msgstr "Le suivi est actif."
+
+msgid "The Yaab script is loaded on every page of your site."
+msgstr "Le script Yaab est chargé sur chaque page de votre site."
+
+msgid "Tracking is not active yet."
+msgstr "Le suivi n’est pas encore actif."
+
+msgid "Enter your tracking code and collector URL below. Nothing is added to your site until then."
+msgstr "Saisissez ci-dessous votre code de suivi et l’adresse du collecteur. Rien n’est ajouté à votre site avant."
+
+msgid "Create a Yaab account"
+msgstr "Créer un compte Yaab"
+
+msgid "Copy the tracking code and the collector URL shown in your Yaab dashboard (site settings). If you downloaded this plugin from your dashboard, they are already filled in."
+msgstr "Copiez le code de suivi et l’adresse du collecteur affichés dans votre dashboard Yaab (réglages du site). Si vous avez téléchargé ce plugin depuis votre dashboard, ils sont déjà remplis."
+
+msgid "Tracking code"
+msgstr "Code de suivi"
+
+msgid "e.g. a1b2c3d4…"
+msgstr "ex : a1b2c3d4…"
+
+msgid "Found in your Yaab dashboard, in your site settings. Leave empty to turn tracking off."
+msgstr "À retrouver dans votre dashboard Yaab, dans les réglages de votre site. Laissez vide pour couper le suivi."
+
+msgid "Collector URL"
+msgstr "Adresse du collecteur"
+
+msgid "The HTTPS address of the Yaab collector assigned to your site."
+msgstr "L’adresse HTTPS du collecteur Yaab affecté à votre site."
+
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+msgid "Yaab is an external service operated by the plugin author. See the %1$s and the %2$s."
+msgstr "Yaab est un service externe exploité par l’auteur du plugin. Consultez les %1$s et la %2$s."
+
+msgid "terms of service"
+msgstr "conditions d’utilisation"
+
+msgid "privacy policy"
+msgstr "politique de confidentialité"
+
+msgid "This site measures its audience with Yaab (https://yaab.fr). When you visit a page, your browser sends the page viewed, the traffic source, the clicks on tracked elements, your device type, browser, language, approximate location and pseudonymous visitor and session identifiers to a Yaab server. These identifiers are stored in your browser (localStorage)."
+msgstr "Ce site mesure son audience avec Yaab (https://yaab.fr). Lorsque vous visitez une page, votre navigateur envoie à un serveur Yaab la page consultée, la source du trafic, les clics sur les éléments suivis, votre type d’appareil, votre navigateur, votre langue, votre localisation approximative et des identifiants pseudonymes de visiteur et de session. Ces identifiants sont conservés dans votre navigateur (localStorage)."
+
+msgid "Add the Yaab tracking script to your WordPress site in one step, and open your Yaab dashboard (statistics, clicks, heatmap, funnels) straight from the WordPress menu."
+msgstr "Ajoutez le script de suivi Yaab à votre site WordPress en une étape, et ouvrez votre dashboard Yaab (statistiques, clics, heatmap, entonnoirs) directement depuis le menu WordPress."
