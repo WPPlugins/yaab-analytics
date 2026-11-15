@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Yaab: Tracking Plan, Analytics, Heatmap & Funnels
+ * Plugin Name: Yaab: Plan de taggage, Analytics, Heatmap & Entonnoirs
  * Plugin URI: https://yaab.fr
  * Description: No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Yaab
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('YAAB_ANALYTICS_VERSION', '1.1.2');
+define('YAAB_ANALYTICS_VERSION', '1.1.3');
 define('YAAB_ANALYTICS_APP_URL', 'https://yaab.fr');
 
 // These values are replaced in the ZIP downloaded from the Yaab dashboard.

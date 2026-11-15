@@ -1,10 +1,10 @@
-=== Yaab: Tracking Plan, Analytics, Heatmap & Funnels ===
+=== Yaab: Plan de taggage, Analytics, Heatmap & Entonnoirs ===
 Contributors: paniz
 Tags: tracking plan, tag manager, analytics, heatmap, funnels
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,12 +80,11 @@ Le menu, le raccourci de la barre d'administration et les boutons de l'extension
 == Screenshots ==
 
 1. Le menu Yaab dans WordPress : page de connexion avec des liens directs vers votre plan de taggage, vos statistiques, vos clics, votre heatmap et vos entonnoirs.
-2. Le dashboard Yaab sur yaab.fr (pas dans WordPress) : le plan de taggage, où Yaab scanne votre page et où vous choisissez quoi suivre, sans code.
-3. Le dashboard Yaab sur yaab.fr : la heatmap, avec l'endroit où les visiteurs cliquent et jusqu'où ils font défiler.
-4. Le dashboard Yaab sur yaab.fr : les entonnoirs, pour trouver l'étape où les visiteurs partent.
-5. Le dashboard Yaab sur yaab.fr : visiteurs, pages et sources de trafic.
 
 == Changelog ==
+
+= 1.1.3 =
+* Titre de l'extension en français : « Plan de taggage, Analytics, Heatmap & Entonnoirs ».
 
 = 1.1.2 =
 * Le plan de taggage passe en premier dans le nom, la description, le menu et les captures d'écran.
@@ -108,6 +107,9 @@ Le menu, le raccourci de la barre d'administration et les boutons de l'extension
 * Première version publique.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Nouveau titre en français. Vos réglages ne changent pas.
 
 = 1.1.2 =
 Plan de taggage mis en avant dans le menu et sur la page de l'extension. Vos réglages ne changent pas.
