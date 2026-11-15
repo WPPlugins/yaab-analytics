@@ -1,7 +1,7 @@
 # French translation of Yaab Analytics.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yaab Analytics 1.1.1\n"
+"Project-Id-Version: Yaab Analytics 1.1.2\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -38,11 +38,11 @@ msgstr "Entonnoirs"
 msgid "Where visitors leave before converting."
 msgstr "À quelle étape vos visiteurs partent avant de convertir."
 
-msgid "Tracking studio"
-msgstr "Studio de suivi"
+msgid "Tracking plan"
+msgstr "Plan de taggage"
 
-msgid "Choose what to track, without code."
-msgstr "Choisissez quoi suivre, sans code."
+msgid "Yaab scans your page, you choose what to track. No code."
+msgstr "Yaab scanne votre page, vous choisissez quoi suivre. Sans code."
 
 msgid "Yaab Analytics"
 msgstr "Yaab Analytics"
@@ -110,5 +110,5 @@ msgstr "politique de confidentialité"
 msgid "This site measures its audience with Yaab (https://yaab.fr). When you visit a page, your browser sends the page viewed, the traffic source, the clicks on tracked elements, your device type, browser, language, approximate location and pseudonymous visitor and session identifiers to a Yaab server. These identifiers are stored in your browser (localStorage)."
 msgstr "Ce site mesure son audience avec Yaab (https://yaab.fr). Lorsque vous visitez une page, votre navigateur envoie à un serveur Yaab la page consultée, la source du trafic, les clics sur les éléments suivis, votre type d’appareil, votre navigateur, votre langue, votre localisation approximative et des identifiants pseudonymes de visiteur et de session. Ces identifiants sont conservés dans votre navigateur (localStorage)."
 
-msgid "Analytics, heatmap, funnels and a no-code tracking plan for WordPress. Yaab menu and dashboard shortcuts included."
-msgstr "Analytics, heatmap, entonnoirs et plan de taggage sans code pour WordPress. Menu Yaab et raccourcis vers le dashboard inclus."
+msgid "No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included."
+msgstr "Plan de taggage sans code pour WordPress : Yaab scanne votre page, vous choisissez quoi suivre. Analytics, heatmap et entonnoirs inclus."

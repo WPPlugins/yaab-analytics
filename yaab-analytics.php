@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Yaab: Analytics, Heatmap, Funnels & Tracking Plan
+ * Plugin Name: Yaab: Tracking Plan, Analytics, Heatmap & Funnels
  * Plugin URI: https://yaab.fr
- * Description: Analytics, heatmap, funnels and a no-code tracking plan for WordPress. Yaab menu and dashboard shortcuts included.
- * Version: 1.1.1
+ * Description: No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included.
+ * Version: 1.1.2
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Yaab
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('YAAB_ANALYTICS_VERSION', '1.1.1');
+define('YAAB_ANALYTICS_VERSION', '1.1.2');
 define('YAAB_ANALYTICS_APP_URL', 'https://yaab.fr');
 
 // These values are replaced in the ZIP downloaded from the Yaab dashboard.
@@ -127,11 +127,11 @@ add_action('admin_init', 'yaab_analytics_register_settings');
  */
 function yaab_analytics_dashboard_links() {
     return array(
+        'studio'    => array(__('Tracking plan', 'yaab-analytics'), '/dashboard/studio', __('Yaab scans your page, you choose what to track. No code.', 'yaab-analytics')),
         'dashboard' => array(__('Statistics', 'yaab-analytics'),  '/dashboard',          __('Visitors, pages, traffic sources.', 'yaab-analytics')),
         'clicks'    => array(__('Clicks', 'yaab-analytics'),      '/dashboard/clics',    __('Buttons and links your visitors click.', 'yaab-analytics')),
         'heatmap'   => array(__('Heatmap', 'yaab-analytics'),     '/dashboard/heatmap',  __('Where visitors click and scroll.', 'yaab-analytics')),
         'funnels'   => array(__('Funnels', 'yaab-analytics'),     '/dashboard/funnels',  __('Where visitors leave before converting.', 'yaab-analytics')),
-        'studio'    => array(__('Tracking studio', 'yaab-analytics'), '/dashboard/studio', __('Choose what to track, without code.', 'yaab-analytics')),
     );
 }
 
