@@ -1,7 +1,7 @@
 # French translation of Yaab Analytics.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yaab Analytics 1.1.0\n"
+"Project-Id-Version: Yaab Analytics 1.1.1\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -110,5 +110,5 @@ msgstr "politique de confidentialité"
 msgid "This site measures its audience with Yaab (https://yaab.fr). When you visit a page, your browser sends the page viewed, the traffic source, the clicks on tracked elements, your device type, browser, language, approximate location and pseudonymous visitor and session identifiers to a Yaab server. These identifiers are stored in your browser (localStorage)."
 msgstr "Ce site mesure son audience avec Yaab (https://yaab.fr). Lorsque vous visitez une page, votre navigateur envoie à un serveur Yaab la page consultée, la source du trafic, les clics sur les éléments suivis, votre type d’appareil, votre navigateur, votre langue, votre localisation approximative et des identifiants pseudonymes de visiteur et de session. Ces identifiants sont conservés dans votre navigateur (localStorage)."
 
-msgid "Add the Yaab tracking script to your WordPress site in one step, and open your Yaab dashboard (statistics, clicks, heatmap, funnels) straight from the WordPress menu."
-msgstr "Ajoutez le script de suivi Yaab à votre site WordPress en une étape, et ouvrez votre dashboard Yaab (statistiques, clics, heatmap, entonnoirs) directement depuis le menu WordPress."
+msgid "Analytics, heatmap, funnels and a no-code tracking plan for WordPress. Yaab menu and dashboard shortcuts included."
+msgstr "Analytics, heatmap, entonnoirs et plan de taggage sans code pour WordPress. Menu Yaab et raccourcis vers le dashboard inclus."

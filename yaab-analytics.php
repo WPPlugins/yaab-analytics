@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Yaab Analytics
+ * Plugin Name: Yaab: Analytics, Heatmap, Funnels & Tracking Plan
  * Plugin URI: https://yaab.fr
- * Description: Add the Yaab tracking script to your WordPress site in one step, and open your Yaab dashboard (statistics, clicks, heatmap, funnels) straight from the WordPress menu.
- * Version: 1.1.0
+ * Description: Analytics, heatmap, funnels and a no-code tracking plan for WordPress. Yaab menu and dashboard shortcuts included.
+ * Version: 1.1.1
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Yaab
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('YAAB_ANALYTICS_VERSION', '1.1.0');
+define('YAAB_ANALYTICS_VERSION', '1.1.1');
 define('YAAB_ANALYTICS_APP_URL', 'https://yaab.fr');
 
 // These values are replaced in the ZIP downloaded from the Yaab dashboard.

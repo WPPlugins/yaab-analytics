@@ -1,14 +1,14 @@
-=== Yaab Analytics ===
+=== Yaab: Analytics, Heatmap, Funnels & Tracking Plan ===
 Contributors: paniz
-Tags: analytics, statistics, heatmap, click tracking, funnels
+Tags: analytics, heatmap, funnels, tag manager, event tracking
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connect your WordPress site to Yaab: visitors, clicks, heatmap and funnels, with a Yaab menu and shortcuts to your dashboard right inside WordPress.
+Analytics, heatmap, funnels and a no-code tracking plan for WordPress. Yaab menu and dashboard shortcuts included.
 
 == Description ==
 
@@ -17,7 +17,8 @@ Connect your WordPress site to Yaab: visitors, clicks, heatmap and funnels, with
 **What you get with Yaab**
 
 * **Visitors and pages**: how many people visit, which pages they read, where they come from (search, social networks, direct, other sites).
-* **Click tracking**: see which buttons and links get clicked, and choose the ones to follow with the point-and-click [tracking studio](https://yaab.fr/analytics), no code needed.
+* **Tracking plan without code**: Yaab scans your page, you pick the buttons, forms and links to follow, and the [tracking studio](https://yaab.fr/analytics) sets it up. No tag manager, no developer.
+* **Click tracking**: see which buttons and links get clicked, and what each one brings.
 * **Heatmap**: see where visitors click and how far they scroll on each page.
 * **Funnels**: follow a path (for example product page, cart, order) and find the step where visitors leave.
 * **Privacy**: see the [privacy policy](https://yaab.fr/confidentialite) for what is collected and for how long.
@@ -66,17 +67,28 @@ Yes. The French translation is bundled and is used automatically when your WordP
 
 This plugin connects to Yaab, a third-party web analytics service operated by the plugin's author. It is needed to measure the audience of your site.
 
-Once the plugin is configured, each visitor's browser loads a script from https://yaab.fr and sends visit data to the collector URL you entered (a yaab.fr address, for example https://t.yaab.fr), on every page of the site's front end.
+Once the plugin is configured, each visitor's browser loads a script from [yaab.fr](https://yaab.fr) and sends visit data to the collector URL you entered (a yaab.fr address, for example t.yaab.fr), on every page of the site's front end.
 
 The data sent is: pages viewed, traffic source, clicks on tracked elements, device type, browser, language, approximate location (country, region, city), and pseudonymous visitor and session identifiers. These identifiers are stored in the visitor's browser (localStorage).
 
-The menu, the admin bar shortcut and the buttons of the plugin only contain links to https://yaab.fr: the plugin sends nothing to Yaab from the administration.
+The menu, the admin bar shortcut and the buttons of the plugin only contain links to [yaab.fr](https://yaab.fr): the plugin sends nothing to Yaab from the administration.
 
-* Service: https://yaab.fr
-* Terms of service: https://yaab.fr/cgv
-* Privacy policy: https://yaab.fr/confidentialite
+* Service: [yaab.fr](https://yaab.fr)
+* Terms of service: [yaab.fr/cgv](https://yaab.fr/cgv)
+* Privacy policy: [yaab.fr/confidentialite](https://yaab.fr/confidentialite)
+
+== Screenshots ==
+
+1. The Yaab dashboard on yaab.fr (not inside WordPress): visitors, pages and traffic sources. The plugin's Yaab menu opens it in one click.
+2. The Yaab dashboard on yaab.fr: the tracking plan, where Yaab scans your page and you choose what to track, with no code.
+3. The Yaab dashboard on yaab.fr: heatmap of where visitors click and how far they scroll.
+4. The Yaab dashboard on yaab.fr: funnels, to find the step where visitors leave.
 
 == Changelog ==
+
+= 1.1.1 =
+* Clearer plugin name and description (analytics, heatmap, funnels, tracking plan).
+* Screenshots added; links in the readme are now clickable.
 
 = 1.1.0 =
 * New: "Yaab" menu in the WordPress administration, with direct links to your Yaab dashboard (statistics, clicks, heatmap, funnels, tracking studio).
@@ -90,6 +102,9 @@ The menu, the admin bar shortcut and the buttons of the plugin only contain link
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+New name and description, screenshots. No change to your settings.
 
 = 1.1.0 =
 Adds a Yaab menu with direct access to your dashboard. Your settings are kept.
