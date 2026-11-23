@@ -4,7 +4,7 @@ Tags: tracking plan, tag manager, analytics, heatmap, funnels
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,8 @@ Une fois l'extension configurée, le navigateur de chaque visiteur charge un scr
 
 Les données envoyées sont : les pages vues, la source du trafic, les clics sur les éléments suivis, le type d'appareil, le navigateur, la langue, la localisation approximative (pays, région, ville) et des identifiants pseudonymes de visiteur et de session. Ces identifiants sont conservés dans le navigateur du visiteur (localStorage).
 
+Si vous activez le bandeau de cookies dans votre dashboard Yaab, le serveur WordPress demande aussi à votre collecteur, au plus une fois toutes les 10 minutes, si le bandeau est activé (une requête en lecture seule vers `/api/site-config`, qui ne contient que votre code de suivi public et l'adresse de votre site). Quand le bandeau est activé, la page charge aussi un petit script depuis [yaab.fr](https://yaab.fr) (`guard.js`) qui retient les scripts tiers jusqu'à l'accord du visiteur. Cette requête n'envoie aucune donnée de visiteur.
+
 Le menu, le raccourci de la barre d'administration et les boutons de l'extension ne contiennent que des liens vers [yaab.fr](https://yaab.fr) : l'extension n'envoie rien à Yaab depuis l'administration.
 
 * Service : [yaab.fr](https://yaab.fr)
@@ -82,6 +84,13 @@ Le menu, le raccourci de la barre d'administration et les boutons de l'extension
 1. Le menu Yaab dans WordPress : page de connexion avec des liens directs vers votre plan de taggage, vos statistiques, vos clics, votre heatmap et vos entonnoirs.
 
 == Changelog ==
+
+= 1.2.0 =
+* Bandeau de cookies : quand il est activé dans Yaab, les scripts de services tiers (Google Tag Manager, Analytics, Clarity, Hotjar, pixels publicitaires, widgets de réseaux sociaux) ne se lancent qu'après l'accord du visiteur.
+* Le script de protection se charge en premier dans le `<head>`, les balises `<script src>` des services connus sont réécrites automatiquement. Rien à régler.
+
+= 1.1.4 =
+* Les visites des administrateurs connectés ne sont plus comptées.
 
 = 1.1.3 =
 * Titre de l'extension en français : « Plan de taggage, Analytics, Heatmap & Entonnoirs ».
@@ -107,6 +116,9 @@ Le menu, le raccourci de la barre d'administration et les boutons de l'extension
 * Première version publique.
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+Vos propres visites d'administrateur ne faussent plus les statistiques. Vos réglages ne changent pas.
 
 = 1.1.3 =
 Nouveau titre en français. Vos réglages ne changent pas.

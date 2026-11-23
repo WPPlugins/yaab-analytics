@@ -3,7 +3,7 @@
  * Plugin Name: Yaab: Plan de taggage, Analytics, Heatmap & Entonnoirs
  * Plugin URI: https://yaab.fr
  * Description: No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included.
- * Version: 1.1.3
+ * Version: 1.2.0
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Yaab
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('YAAB_ANALYTICS_VERSION', '1.1.3');
+define('YAAB_ANALYTICS_VERSION', '1.2.0');
 define('YAAB_ANALYTICS_APP_URL', 'https://yaab.fr');
 
 // These values are replaced in the ZIP downloaded from the Yaab dashboard.
@@ -352,6 +352,13 @@ function yaab_analytics_enqueue_script() {
         return;
     }
 
+    // Les visites des administrateurs connectés (le propriétaire du site qui le
+    // consulte) faussent les statistiques : elles ne sont pas comptées. Pour les
+    // compter quand même : add_filter('yaab_analytics_track_admins', '__return_true');
+    if (is_user_logged_in() && current_user_can('manage_options') && !apply_filters('yaab_analytics_track_admins', false)) {
+        return;
+    }
+
     $tracking_code = get_option('yaab_tracking_code', yaab_analytics_default_tracking_code());
     $server_url    = get_option('yaab_server_url', yaab_analytics_default_server_url());
 
@@ -390,3 +397,158 @@ function yaab_analytics_script_attributes($tag, $handle) {
     return substr_replace($tag, ' ' . $attributes, $position, strlen(' src='));
 }
 add_filter('script_loader_tag', 'yaab_analytics_script_attributes', 10, 2);
+
+/**
+ * Cookie banner protection, automatic.
+ *
+ * When the banner is switched on for this site in the Yaab dashboard, the plugin
+ * (1) loads the Yaab guard first in the <head>, which holds back third-party scripts created by JavaScript
+ * (Google Tag Manager, Hotjar, Meta pixel…) until the visitor accepts, and
+ * (2) rewrites the <script src="…"> tags written in the page HTML for known third-party services to
+ * type="text/plain", so the browser does not run them; the Yaab banner starts them after consent.
+ * Nothing is configured per service: services are recognised by their address.
+ */
+function yaab_analytics_consent_required() {
+    $code   = get_option('yaab_tracking_code', yaab_analytics_default_tracking_code());
+    $server = get_option('yaab_server_url', yaab_analytics_default_server_url());
+
+    if (empty($code) || empty($server)) {
+        return false;
+    }
+
+    $key    = 'yaab_consent_required_' . md5($code . $server);
+    $cached = get_transient($key);
+
+    if ($cached !== false) {
+        return $cached === '1';
+    }
+
+    $parts  = wp_parse_url(home_url());
+    $origin = (isset($parts['scheme']) ? $parts['scheme'] : 'https') . '://' . (isset($parts['host']) ? $parts['host'] : '');
+    $response = wp_remote_get(
+        trailingslashit($server) . 'api/site-config?tracking_code=' . rawurlencode($code),
+        array('timeout' => 3, 'headers' => array('Origin' => $origin))
+    );
+
+    if (!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200) {
+        $config   = json_decode(wp_remote_retrieve_body($response), true);
+        $required = is_array($config) && !empty($config['require_consent']);
+        update_option('yaab_consent_required_last', $required ? '1' : '0', false);
+        set_transient($key, $required ? '1' : '0', 10 * MINUTE_IN_SECONDS);
+
+        return $required;
+    }
+
+    // Collector unreachable: keep the last known answer for a short while instead of asking again at every page.
+    $last = get_option('yaab_consent_required_last', '0') === '1';
+    set_transient($key, $last ? '1' : '0', MINUTE_IN_SECONDS);
+
+    return $last;
+}
+
+function yaab_analytics_guard_applies() {
+    if (is_admin() || is_customize_preview() || (defined('DOING_AJAX') && DOING_AJAX) || (defined('REST_REQUEST') && REST_REQUEST) || is_feed()) {
+        return false;
+    }
+
+    return yaab_analytics_consent_required();
+}
+
+/**
+ * Third-party scripts by category, the same list as the guard (public/v1/guard.js).
+ * analytics = audience measurement, marketing = advertising, youtube = external content (the banner's "external" category).
+ */
+function yaab_analytics_script_category($src) {
+    $host = wp_parse_url($src, PHP_URL_HOST);
+    $path = (string) wp_parse_url($src, PHP_URL_PATH);
+
+    if (!$host) {
+        return null;
+    }
+
+    $own = wp_parse_url(home_url(), PHP_URL_HOST);
+
+    if ($own && (strcasecmp($host, $own) === 0 || substr($host, -strlen($own) - 1) === '.' . $own)) {
+        return null;
+    }
+
+    if (preg_match('/(^|\.)connect\.facebook\.net$/i', $host)) {
+        return preg_match('/fbevents|signals/i', $path) ? 'marketing' : 'youtube';
+    }
+
+    $rules = array(
+        'analytics' => '/(^|\.)(googletagmanager\.com|google-analytics\.com|analytics\.google\.com|clarity\.ms|hotjar\.com|hotjar\.io|mixpanel\.com|segment\.com|segment\.io|fullstory\.com|heapanalytics\.com|amplitude\.com|matomo\.cloud|crazyegg\.com|mouseflow\.com|luckyorange\.com|smartlook\.com|hs-analytics\.net|hs-scripts\.com|hubspot\.com|hsforms\.net|statcounter\.com|inspectlet\.com)$/i',
+        'marketing' => '/(^|\.)(doubleclick\.net|googleadservices\.com|googlesyndication\.com|snap\.licdn\.com|ads\.linkedin\.com|analytics\.tiktok\.com|ads-twitter\.com|bat\.bing\.com|sc-static\.net|criteo\.(com|net)|taboola\.com|outbrain\.com|adroll\.com|ct\.pinterest\.com|pinimg\.com)$/i',
+        'youtube'   => '/(^|\.)(platform\.twitter\.com|platform\.x\.com|instagram\.com|tiktok\.com|platform\.linkedin\.com|assets\.pinterest\.com|disqus\.com|addthis\.com|sharethis\.com|addtoany\.com|player\.vimeo\.com|embedly\.com|calendly\.com|typeform\.com)$/i',
+    );
+
+    foreach ($rules as $category => $pattern) {
+        if (preg_match($pattern, $host)) {
+            return $category;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * The guard must run before every other script of the page.
+ */
+function yaab_analytics_print_guard() {
+    if (!yaab_analytics_guard_applies()) {
+        return;
+    }
+
+    echo '<script src="' . esc_url('https://yaab.fr/v1/guard.js?ver=' . YAAB_ANALYTICS_VERSION) . '"></script>' . "\n";
+}
+add_action('wp_head', 'yaab_analytics_print_guard', 0);
+
+function yaab_analytics_rewrite_script_tag($match) {
+    $tag = $match[0];
+
+    if (!preg_match('/\ssrc=(["\'])([^"\']+)\1/i', $tag, $src)) {
+        return $tag;
+    }
+
+    $category = yaab_analytics_script_category(html_entity_decode($src[2]));
+
+    if ($category === null || stripos($tag, 'data-yaab-category') !== false) {
+        return $tag;
+    }
+
+    // Keep the original type (e.g. "module") so the banner can restore it when it starts the script.
+    $original = '';
+
+    if (preg_match('/\stype=(["\'])([^"\']*)\1/i', $tag, $type)) {
+        $original = $type[2];
+        $tag      = preg_replace('/\stype=(["\'])[^"\']*\1/i', '', $tag, 1);
+    }
+
+    $extra = ' type="text/plain" data-yaab-category="' . esc_attr($category) . '"';
+
+    if ($original !== '' && strcasecmp($original, 'text/javascript') !== 0) {
+        $extra .= ' data-yaab-type="' . esc_attr($original) . '"';
+    }
+
+    return preg_replace('/^<script/i', '<script' . $extra, $tag, 1);
+}
+
+function yaab_analytics_rewrite_scripts($html) {
+    if (stripos($html, '<script') === false) {
+        return $html;
+    }
+
+    $result = preg_replace_callback('/<script\b[^>]*>/i', 'yaab_analytics_rewrite_script_tag', $html);
+
+    // A failed regexp must never blank the page.
+    return $result === null ? $html : $result;
+}
+
+function yaab_analytics_start_buffer() {
+    if (!yaab_analytics_guard_applies()) {
+        return;
+    }
+
+    ob_start('yaab_analytics_rewrite_scripts');
+}
+add_action('template_redirect', 'yaab_analytics_start_buffer', 0);

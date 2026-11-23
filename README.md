@@ -10,7 +10,7 @@ Cette extension ajoute le script officiel Yaab au site WordPress et donne un acc
 
 ## Menu Yaab
 
-Le menu **Yaab** de l'administration WordPress contient la page **Connexion** (code de suivi, adresse du collecteur, état du suivi) et des raccourcis qui ouvrent votre dashboard Yaab dans un nouvel onglet : statistiques, clics, heatmap, entonnoirs, studio de suivi. Un raccourci **Yaab** est aussi dans la barre d'administration.
+Le menu **Yaab** de l'administration WordPress contient la page **Connexion** (code de suivi, adresse du collecteur, état du suivi) et des raccourcis qui ouvrent votre dashboard Yaab dans un nouvel onglet : plan de taggage, statistiques, clics, heatmap, entonnoirs. Un raccourci **Yaab** est aussi dans la barre d'administration.
 
 L'interface est en anglais, avec la traduction française fournie (`languages/`), utilisée quand WordPress est en français.
 
