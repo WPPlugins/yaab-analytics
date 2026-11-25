@@ -1,133 +1,131 @@
-=== Yaab: Plan de taggage, Analytics, Heatmap & Entonnoirs ===
+=== Yaab: Tracking Plan, Analytics, Heatmap & Funnels ===
 Contributors: paniz
 Tags: tracking plan, tag manager, analytics, heatmap, funnels
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Plan de taggage sans code pour WordPress : Yaab scanne votre page, vous choisissez quoi suivre. Analytics, heatmap et entonnoirs inclus.
+No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included.
 
 == Description ==
 
-[Yaab](https://yaab.fr) est un outil d'analytics simple, construit autour d'un **plan de taggage sans code** : Yaab scanne vos pages, vous choisissez les boutons, formulaires et liens à suivre, et Yaab s'occupe du taggage. Il vous montre aussi combien de personnes visitent votre site, d'où elles viennent, où elles bloquent et si elles deviennent clientes. Cette extension relie votre site WordPress à Yaab, sans modifier votre thème ni coller de code.
+[Yaab](https://yaab.fr) is a simple analytics service built around a **no-code tracking plan**: it scans your pages, you pick the buttons, forms and links worth following, and Yaab does the tagging. It also shows how many people visit your site, where they come from, where they get stuck, and whether they become customers. This plugin connects your WordPress site to it, without editing your theme or pasting code.
 
-**Ce que vous obtenez avec Yaab**
+**What you get with Yaab**
 
-* **Plan de taggage, sans code** : Yaab scanne votre page, vous choisissez les boutons, formulaires et liens à suivre, et il met le taggage en place pour vous. Pas de gestionnaire de balises, pas de développeur. [Voir comment](https://yaab.fr/plan-de-taggage).
-* **Visiteurs et pages** : combien de personnes visitent votre site, quelles pages elles lisent, d'où elles viennent (recherche, réseaux sociaux, accès direct, autres sites).
-* **Suivi des clics** : voyez quels boutons et quels liens sont cliqués, et ce que chacun rapporte.
-* **Heatmap** : voyez où vos visiteurs cliquent et jusqu'où ils font défiler chaque page.
-* **Entonnoirs** : suivez un parcours (par exemple fiche produit, panier, commande) et repérez l'étape où vos visiteurs partent.
-* **Vie privée** : consultez la [politique de confidentialité](https://yaab.fr/confidentialite) pour savoir ce qui est collecté et pendant combien de temps.
-* **Offre gratuite disponible** : [voir les offres](https://yaab.fr/tarifs).
+* **Tracking plan, without code**: Yaab scans your page, you pick the buttons, forms and links to follow, and it sets up the tagging for you. No tag manager, no developer. [See how](https://yaab.fr/plan-de-taggage).
+* **Visitors and pages**: how many people visit, which pages they read, where they come from (search, social networks, direct, other sites).
+* **Click tracking**: see which buttons and links get clicked, and what each one brings.
+* **Heatmap**: see where visitors click and how far they scroll on each page.
+* **Funnels**: follow a path (for example product page, cart, order) and find the step where visitors leave.
+* **Privacy**: see the [privacy policy](https://yaab.fr/confidentialite) for what is collected and for how long.
+* **Free plan available**: [see the plans](https://yaab.fr/tarifs).
 
-**Ce que l'extension ajoute à WordPress**
+**What the plugin adds to WordPress**
 
-* Un menu **Yaab** dans l'administration WordPress et un raccourci **Yaab** dans la barre d'administration du haut, qui ouvrent votre dashboard Yaab en un clic (plan de taggage, statistiques, clics, heatmap, entonnoirs).
-* Une page de connexion qui indique si le suivi est actif.
-* Le script de suivi, ajouté à chaque page de votre site dès que vous saisissez votre code de suivi et l'adresse du collecteur. Si vous téléchargez l'extension depuis votre dashboard Yaab, les deux sont déjà remplis.
-* Un texte proposé pour la politique de confidentialité de votre site (Réglages > Confidentialité).
-* Interface en anglais et en français.
+* A **Yaab** menu in the WordPress administration, and a **Yaab** shortcut in the top admin bar, that open your Yaab dashboard in one click (tracking plan, statistics, clicks, heatmap, funnels).
+* A connection page showing whether tracking is active.
+* The tracking script, added to every page of your site once you enter your tracking code and collector URL. If you download the plugin from your Yaab dashboard, both are already filled in.
+* Suggested text for your site's privacy policy (Settings > Privacy).
+* English and French interface.
 
-Un compte Yaab est nécessaire. Rien n'est ajouté à votre site tant que vous n'avez pas saisi votre code de suivi et l'adresse du collecteur dans les réglages de l'extension.
+A Yaab account is required. Nothing is added to your site until you enter your tracking code and collector URL in the plugin settings.
 
 == Installation ==
 
-1. Installez et activez l'extension (ou téléversez le ZIP téléchargé depuis votre dashboard Yaab, déjà configuré pour votre site).
-2. Ouvrez le menu **Yaab** dans l'administration WordPress.
-3. Si les champs sont vides, saisissez le code de suivi et l'adresse du collecteur affichés dans votre dashboard Yaab, puis enregistrez.
-4. Utilisez le bouton **Ouvrir mon dashboard Yaab** pour voir vos statistiques.
+1. Install and activate the plugin (or upload the ZIP downloaded from your Yaab dashboard, which is already configured for your site).
+2. Open the **Yaab** menu in the WordPress administration.
+3. If the fields are empty, enter the tracking code and the collector URL shown in your Yaab dashboard, then save.
+4. Use the **Open my Yaab dashboard** button to see your statistics.
 
 == Frequently Asked Questions ==
 
-= Ai-je besoin d'un compte Yaab ? =
+= Do I need a Yaab account? =
 
-Oui. Le code de suivi et l'adresse du collecteur viennent de votre dashboard Yaab. Une offre gratuite existe.
+Yes. The tracking code and the collector URL come from your Yaab dashboard. There is a free plan.
 
-= Où voir mes statistiques ? =
+= Where do I see my statistics? =
 
-Sur yaab.fr, dans votre dashboard Yaab. Le menu Yaab de WordPress et le raccourci de la barre d'administration l'ouvrent dans un nouvel onglet.
+On yaab.fr, in your Yaab dashboard. The Yaab menu in WordPress and the admin bar shortcut open it in a new tab.
 
-= L'extension contient-elle des clés d'API ? =
+= Does the plugin contain API keys? =
 
-Non. Elle enregistre seulement votre code de suivi public et l'adresse de votre collecteur.
+No. It only stores your public tracking code and your collector URL.
 
-= Comment couper le suivi ? =
+= How do I turn tracking off? =
 
-Videz le champ du code de suivi et enregistrez, ou désactivez l'extension.
+Empty the tracking code field and save, or deactivate the plugin.
 
-= L'extension existe-t-elle en français ? =
+= Is the plugin available in French? =
 
-Oui. La traduction française est fournie et s'applique automatiquement quand WordPress est en français.
+Yes. The French translation is bundled and is used automatically when your WordPress language is French.
 
 == External services ==
 
-Cette extension se connecte à Yaab, un service d'analytics tiers exploité par l'auteur de l'extension. Il est nécessaire pour mesurer l'audience de votre site.
+To count your visitors, this plugin uses Yaab, a service we run (yaab.fr). In practice: when someone visits your site, their browser sends a few details about the visit to Yaab.
 
-Une fois l'extension configurée, le navigateur de chaque visiteur charge un script depuis [yaab.fr](https://yaab.fr) et envoie des données de visite à l'adresse du collecteur que vous avez saisie (une adresse yaab.fr, par exemple t.yaab.fr), sur chaque page du site public.
+**What is sent, for each visit:** the page viewed, where the visitor came from, clicks on the buttons you track, device and browser type, language, and approximate country, region and city. The visitor also gets an anonymous number, kept in their browser, so they can be recognised from one page to the next. No name, no email.
 
-Les données envoyées sont : les pages vues, la source du trafic, les clics sur les éléments suivis, le type d'appareil, le navigateur, la langue, la localisation approximative (pays, région, ville) et des identifiants pseudonymes de visiteur et de session. Ces identifiants sont conservés dans le navigateur du visiteur (localStorage).
+**When:** on every page of your site, as soon as the plugin is set up (once you enter your tracking code). Until then, nothing is sent.
 
-Si vous activez le bandeau de cookies dans votre dashboard Yaab, le serveur WordPress demande aussi à votre collecteur, au plus une fois toutes les 10 minutes, si le bandeau est activé (une requête en lecture seule vers `/api/site-config`, qui ne contient que votre code de suivi public et l'adresse de votre site). Quand le bandeau est activé, la page charge aussi un petit script depuis [yaab.fr](https://yaab.fr) (`guard.js`) qui retient les scripts tiers jusqu'à l'accord du visiteur. Cette requête n'envoie aucune donnée de visiteur.
+**If you use the Yaab cookie banner:** your site checks from time to time (at most every 10 minutes) whether the banner is on. This check only sends your tracking code and your site address, no visitor data.
 
-Le menu, le raccourci de la barre d'administration et les boutons de l'extension ne contiennent que des liens vers [yaab.fr](https://yaab.fr) : l'extension n'envoie rien à Yaab depuis l'administration.
+**From the WordPress admin:** the plugin sends nothing. Its menus and buttons are just links to yaab.fr.
 
-* Service : [yaab.fr](https://yaab.fr)
-* Conditions d'utilisation : [yaab.fr/cgv](https://yaab.fr/cgv)
-* Politique de confidentialité : [yaab.fr/confidentialite](https://yaab.fr/confidentialite)
+* Service: [yaab.fr](https://yaab.fr)
+* Terms of service: [yaab.fr/cgv](https://yaab.fr/cgv)
+* Privacy policy: [yaab.fr/confidentialite](https://yaab.fr/confidentialite)
 
 == Screenshots ==
 
-1. Le menu Yaab dans WordPress : page de connexion avec des liens directs vers votre plan de taggage, vos statistiques, vos clics, votre heatmap et vos entonnoirs.
+1. The Yaab menu in WordPress: the 3-step connection page. Create your account (free up to 500 views a month), copy your 2 identifiers, then check.
+2. The Yaab dashboard on yaab.fr (not inside WordPress): the tracking plan, where Yaab scans your page and you choose what to track, with no code.
+3. The Yaab dashboard on yaab.fr: heatmap of where visitors click and how far they scroll.
+4. The Yaab dashboard on yaab.fr: funnels, to find the step where visitors leave.
+5. The Yaab dashboard on yaab.fr: visitors, pages and traffic sources.
 
 == Changelog ==
 
+= 1.2.1 =
+* New 3-step connection page: create your Yaab account (free up to 500 views a month), copy the 2 identifiers, check. The plugin verifies the tracking code with Yaab.
+
 = 1.2.0 =
-* Bandeau de cookies : quand il est activé dans Yaab, les scripts de services tiers (Google Tag Manager, Analytics, Clarity, Hotjar, pixels publicitaires, widgets de réseaux sociaux) ne se lancent qu'après l'accord du visiteur.
-* Le script de protection se charge en premier dans le `<head>`, les balises `<script src>` des services connus sont réécrites automatiquement. Rien à régler.
+* Cookie banner: when it is switched on in Yaab, third-party service scripts (Google Tag Manager, Analytics, Clarity, Hotjar, advertising pixels, social network widgets) only run after the visitor accepts.
+* The protection script loads first in the `<head>` and the `<script src>` tags of known services are rewritten automatically. Nothing to configure.
 
 = 1.1.4 =
-* Les visites des administrateurs connectés ne sont plus comptées.
-
-= 1.1.3 =
-* Titre de l'extension en français : « Plan de taggage, Analytics, Heatmap & Entonnoirs ».
+* Visits from logged-in administrators are no longer counted.
 
 = 1.1.2 =
-* Le plan de taggage passe en premier dans le nom, la description, le menu et les captures d'écran.
-* Nouvelle première capture d'écran qui montre l'extension dans WordPress.
-* Le lien « Studio de suivi » s'appelle désormais « Plan de taggage ».
+* The tracking plan comes first in the name, description, menu and screenshots.
+* New first screenshot showing the plugin inside WordPress.
+* The "Tracking studio" link is now called "Tracking plan".
 
 = 1.1.1 =
-* Nom et description de l'extension plus clairs (analytics, heatmap, entonnoirs, plan de taggage).
-* Ajout de captures d'écran ; les liens du readme sont maintenant cliquables.
+* Clearer plugin name and description (analytics, heatmap, funnels, tracking plan).
+* Screenshots added; links in the readme are now clickable.
 
 = 1.1.0 =
-* Nouveau : menu « Yaab » dans l'administration WordPress, avec des liens directs vers votre dashboard Yaab (plan de taggage, statistiques, clics, heatmap, entonnoirs).
-* Nouveau : raccourci « Yaab » dans la barre d'administration et lien « Ouvrir Yaab » dans la liste des extensions.
-* Nouveau : état de la connexion sur la page de réglages.
-* Nouveau : texte proposé pour la politique de confidentialité.
-* Nouveau : traduction française fournie ; tous les textes sont désormais traduisibles.
-* La page de réglages passe de Réglages > Yaab Analytics au nouveau menu Yaab.
+* New: "Yaab" menu in the WordPress administration, with direct links to your Yaab dashboard (tracking plan, statistics, clicks, heatmap, funnels).
+* New: "Yaab" shortcut in the admin bar and "Open Yaab" link in the plugins list.
+* New: connection status on the settings page.
+* New: suggested privacy policy text.
+* New: French translation bundled; all texts are now translatable.
+* The settings page moved from Settings > Yaab Analytics to the new Yaab menu.
 
 = 1.0.0 =
-* Première version publique.
+* First release.
 
 == Upgrade Notice ==
 
-= 1.1.4 =
-Vos propres visites d'administrateur ne faussent plus les statistiques. Vos réglages ne changent pas.
-
-= 1.1.3 =
-Nouveau titre en français. Vos réglages ne changent pas.
-
 = 1.1.2 =
-Plan de taggage mis en avant dans le menu et sur la page de l'extension. Vos réglages ne changent pas.
+Tracking plan highlighted in the menu and on the plugin page. No change to your settings.
 
 = 1.1.1 =
-Nouveau nom et nouvelle description, captures d'écran. Vos réglages ne changent pas.
+New name and description, screenshots. No change to your settings.
 
 = 1.1.0 =
-Ajoute un menu Yaab avec un accès direct à votre dashboard. Vos réglages sont conservés.
+Adds a Yaab menu with direct access to your dashboard. Your settings are kept.

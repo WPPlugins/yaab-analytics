@@ -3,7 +3,7 @@
  * Plugin Name: Yaab: Plan de taggage, Analytics, Heatmap & Entonnoirs
  * Plugin URI: https://yaab.fr
  * Description: No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Yaab
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('YAAB_ANALYTICS_VERSION', '1.2.0');
+define('YAAB_ANALYTICS_VERSION', '1.2.1');
 define('YAAB_ANALYTICS_APP_URL', 'https://yaab.fr');
 
 // These values are replaced in the ZIP downloaded from the Yaab dashboard.
@@ -226,94 +226,204 @@ function yaab_analytics_admin_bar($bar) {
 add_action('admin_bar_menu', 'yaab_analytics_admin_bar', 90);
 
 /**
- * Connection page.
+ * Asks the collector whether the tracking code is known: a read-only request, the same one the cookie banner check uses.
+ * Returns 'none' (nothing entered), 'ok', 'invalid' (unknown code), 'origin' (code of another site) or 'unreachable'.
+ */
+function yaab_analytics_connection_status() {
+    $code   = get_option('yaab_tracking_code', yaab_analytics_default_tracking_code());
+    $server = get_option('yaab_server_url', yaab_analytics_default_server_url());
+
+    if ($code === '' || $server === '') {
+        return 'none';
+    }
+
+    $key = 'yaab_connection_' . md5($code . $server);
+
+    // Right after "Save and test" the check always runs again.
+    if (!empty($_GET['settings-updated'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        delete_transient($key);
+    }
+
+    $cached = get_transient($key);
+
+    if ($cached !== false) {
+        return $cached;
+    }
+
+    $parts    = wp_parse_url(home_url());
+    $origin   = (isset($parts['scheme']) ? $parts['scheme'] : 'https') . '://' . (isset($parts['host']) ? $parts['host'] : '');
+    $response = wp_remote_get(
+        trailingslashit($server) . 'api/site-config?tracking_code=' . rawurlencode($code),
+        array('timeout' => 5, 'headers' => array('Origin' => $origin))
+    );
+
+    $status = 'unreachable';
+
+    if (!is_wp_error($response)) {
+        $body  = json_decode(wp_remote_retrieve_body($response), true);
+        $error = is_array($body) && isset($body['error']) ? (string) $body['error'] : '';
+
+        if (wp_remote_retrieve_response_code($response) === 200 && is_array($body) && $error === '') {
+            $status = 'ok';
+        } elseif (stripos($error, 'Invalid tracking code') !== false) {
+            $status = 'invalid';
+        } elseif (stripos($error, 'Origin not allowed') !== false) {
+            $status = 'origin';
+        }
+    }
+
+    set_transient($key, $status, $status === 'ok' ? 5 * MINUTE_IN_SECONDS : 30);
+
+    return $status;
+}
+
+/**
+ * Connection page: three steps (create the account, copy two values, check).
  */
 function yaab_analytics_options_page() {
     if (!current_user_can('manage_options')) {
         return;
     }
-    $active = yaab_analytics_is_active();
+
+    $status    = yaab_analytics_connection_status();
+    $has_codes = $status !== 'none';
+    $connected = $status === 'ok';
+    $code      = get_option('yaab_tracking_code', yaab_analytics_default_tracking_code());
+    $server    = get_option('yaab_server_url', yaab_analytics_default_server_url());
     ?>
+    <style>
+        .yaab-hero { background:#fff; border:1px solid #c3c4c7; border-left:4px solid #cd3761; padding:14px 18px; margin:14px 0 16px; max-width:1000px; }
+        .yaab-hero.is-ok { border-left-color:#1e8a4c; }
+        .yaab-hero.is-warn { border-left-color:#dba617; }
+        .yaab-hero h2 { margin:0 0 4px; font-size:17px; color:#1e1b4b; }
+        .yaab-hero p { margin:0; }
+        .yaab-steps { display:grid; gap:12px; max-width:1000px; }
+        .yaab-step { background:#fff; border:1px solid #c3c4c7; border-radius:4px; padding:16px 18px; display:grid; grid-template-columns:40px 1fr; gap:14px; }
+        .yaab-step.is-off { opacity:.55; }
+        .yaab-num { width:32px; height:32px; border-radius:50%; background:#cd3761; color:#fff; font-weight:700; font-size:15px; display:grid; place-items:center; }
+        .yaab-step.is-done .yaab-num { background:#1e8a4c; }
+        .yaab-step.is-off .yaab-num { background:#a7aaad; }
+        .yaab-step h3 { margin:0 0 3px; font-size:15px; }
+        .yaab-step p { margin:0 0 10px; }
+        .yaab-free { display:inline-block; background:#fbe4eb; color:#a32a4c; border-radius:6px; padding:3px 9px; font-weight:700; font-size:12.5px; margin-left:6px; }
+        .yaab-pill { display:inline-block; padding:2px 9px; border-radius:99px; background:#e3f4ea; color:#1e7a45; font-weight:700; font-size:12px; margin-left:6px; }
+        .yaab-row { display:grid; grid-template-columns:150px minmax(0,460px); gap:4px 12px; align-items:center; margin-bottom:8px; }
+        .yaab-row label { font-weight:600; }
+        .yaab-row .description { grid-column:2; margin:0; }
+        .yaab-row input { width:100%; }
+        .yaab-ok { color:#1e7a45; font-weight:700; }
+        .yaab-ko { color:#b32d2e; font-weight:700; }
+        .yaab-links { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; margin:12px 0 4px; }
+        .yaab-links a { display:block; background:#f6f7f7; border:1px solid #dcdcde; border-radius:6px; padding:10px 12px; color:#1d2327; text-decoration:none; }
+        .yaab-links strong { display:block; }
+        .yaab-links span { color:#646970; font-size:12.5px; }
+        .yaab-upgrade { margin-top:12px; padding:10px 12px; background:#f1f2f8; border-radius:6px; display:flex; justify-content:space-between; gap:12px; align-items:center; max-width:620px; }
+        @media (max-width:782px) { .yaab-row { grid-template-columns:1fr; } .yaab-row .description { grid-column:1; } }
+    </style>
+
     <div class="wrap">
         <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
 
-        <div class="notice <?php echo $active ? 'notice-success' : 'notice-warning'; ?> inline">
-            <p>
-                <?php if ($active) : ?>
-                    <strong><?php esc_html_e('Tracking is active.', 'yaab-analytics'); ?></strong>
-                    <?php esc_html_e('The Yaab script is loaded on every page of your site.', 'yaab-analytics'); ?>
-                <?php else : ?>
-                    <strong><?php esc_html_e('Tracking is not active yet.', 'yaab-analytics'); ?></strong>
-                    <?php esc_html_e('Enter your tracking code and collector URL below. Nothing is added to your site until then.', 'yaab-analytics'); ?>
-                <?php endif; ?>
-            </p>
+        <?php if ($connected) : ?>
+            <div class="yaab-hero is-ok">
+                <h2><?php esc_html_e('Your site is connected to Yaab', 'yaab-analytics'); ?></h2>
+                <p><?php esc_html_e('Tracking is active on every page of the public site.', 'yaab-analytics'); ?></p>
+            </div>
+        <?php elseif ($has_codes) : ?>
+            <div class="yaab-hero is-warn">
+                <h2><?php esc_html_e('Almost there: Yaab could not confirm your connection', 'yaab-analytics'); ?></h2>
+                <p><?php esc_html_e('See step 3 below.', 'yaab-analytics'); ?></p>
+            </div>
+        <?php else : ?>
+            <div class="yaab-hero">
+                <h2><?php esc_html_e('Connect your site to Yaab in 3 steps', 'yaab-analytics'); ?></h2>
+                <p><?php esc_html_e('About 2 minutes. Until this is done, nothing is added to your site.', 'yaab-analytics'); ?></p>
+            </div>
+        <?php endif; ?>
+
+        <div class="yaab-steps">
+            <div class="yaab-step <?php echo $has_codes ? 'is-done' : ''; ?>">
+                <div class="yaab-num"><?php echo $has_codes ? '&#10003;' : '1'; ?></div>
+                <div>
+                    <h3>
+                        <?php esc_html_e('Create your Yaab account', 'yaab-analytics'); ?>
+                        <span class="yaab-free"><?php esc_html_e('Free up to 500 views a month', 'yaab-analytics'); ?></span>
+                    </h3>
+                    <p><?php esc_html_e('No credit card needed. You can move to a paid plan at any time from your account if your site grows.', 'yaab-analytics'); ?></p>
+                    <?php if (!$has_codes) : ?>
+                        <a class="button button-primary button-hero" href="<?php echo yaab_analytics_app_url('/register'); ?>" target="_blank" rel="noopener noreferrer">
+                            <?php esc_html_e('Create my free account', 'yaab-analytics'); ?> &#8599;
+                        </a>
+                        &nbsp;
+                    <?php endif; ?>
+                    <a href="<?php echo yaab_analytics_app_url('/login'); ?>" target="_blank" rel="noopener noreferrer">
+                        <?php esc_html_e('I already have an account: log in', 'yaab-analytics'); ?> &#8599;
+                    </a>
+                </div>
+            </div>
+
+            <div class="yaab-step <?php echo $has_codes ? 'is-done' : ''; ?>">
+                <div class="yaab-num"><?php echo $has_codes ? '&#10003;' : '2'; ?></div>
+                <div>
+                    <h3><?php esc_html_e('Copy your 2 identifiers here', 'yaab-analytics'); ?></h3>
+                    <p><?php esc_html_e('In Yaab, open your site, then Installation, WordPress tab: both values are there with a Copy button. If you downloaded this plugin from your Yaab dashboard, they are already filled in.', 'yaab-analytics'); ?></p>
+                    <form action="options.php" method="post">
+                        <?php settings_fields('yaab_analytics_options_group'); ?>
+                        <div class="yaab-row">
+                            <label for="yaab_tracking_code"><?php esc_html_e('Tracking code', 'yaab-analytics'); ?></label>
+                            <input type="text" name="yaab_tracking_code" id="yaab_tracking_code" class="regular-text" autocomplete="off"
+                                   value="<?php echo esc_attr($code); ?>" placeholder="<?php echo esc_attr__('Paste your tracking code', 'yaab-analytics'); ?>" />
+                            <p class="description"><?php esc_html_e('A string of letters and digits, 20 characters or more. Leave empty to turn tracking off.', 'yaab-analytics'); ?></p>
+                        </div>
+                        <div class="yaab-row">
+                            <label for="yaab_server_url"><?php esc_html_e('Collector URL', 'yaab-analytics'); ?></label>
+                            <input type="url" name="yaab_server_url" id="yaab_server_url" class="regular-text"
+                                   value="<?php echo esc_url($server); ?>" placeholder="https://t2.yaab.fr" />
+                            <p class="description"><?php esc_html_e('The address starts with https:// and ends with yaab.fr.', 'yaab-analytics'); ?></p>
+                        </div>
+                        <?php submit_button(__('Save and test', 'yaab-analytics'), 'primary', 'submit', false); ?>
+                    </form>
+                </div>
+            </div>
+
+            <div class="yaab-step <?php echo $connected ? 'is-done' : ($has_codes ? '' : 'is-off'); ?>">
+                <div class="yaab-num"><?php echo $connected ? '&#10003;' : '3'; ?></div>
+                <div>
+                    <h3>
+                        <?php esc_html_e('Check', 'yaab-analytics'); ?>
+                        <?php if ($connected) : ?><span class="yaab-pill"><?php esc_html_e('Valid', 'yaab-analytics'); ?></span><?php endif; ?>
+                    </h3>
+                    <?php if ($connected) : ?>
+                        <p><span class="yaab-ok">&#10003; <?php esc_html_e('Code recognised by Yaab', 'yaab-analytics'); ?></span></p>
+                        <a class="button button-primary button-hero" href="<?php echo yaab_analytics_app_url('/dashboard'); ?>" target="_blank" rel="noopener noreferrer">
+                            <?php esc_html_e('Open my Yaab dashboard', 'yaab-analytics'); ?> &#8599;
+                        </a>
+                        <div class="yaab-links">
+                            <?php foreach (yaab_analytics_dashboard_links() as $link) : ?>
+                                <a href="<?php echo yaab_analytics_app_url($link[1]); ?>" target="_blank" rel="noopener noreferrer">
+                                    <strong><?php echo esc_html($link[0]); ?> &#8599;</strong>
+                                    <span><?php echo esc_html($link[2]); ?></span>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                        <div class="yaab-upgrade">
+                            <span><?php esc_html_e('Your site needs more than 500 views a month? Paid plans are available at any time.', 'yaab-analytics'); ?></span>
+                            <a class="button" href="<?php echo yaab_analytics_app_url('/tarifs'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('See the plans', 'yaab-analytics'); ?> &#8599;</a>
+                        </div>
+                    <?php elseif ($status === 'invalid') : ?>
+                        <p><span class="yaab-ko"><?php esc_html_e('Yaab does not know this tracking code.', 'yaab-analytics'); ?></span> <?php esc_html_e('Copy it again from your Yaab dashboard, without spaces.', 'yaab-analytics'); ?></p>
+                    <?php elseif ($status === 'origin') : ?>
+                        <p><span class="yaab-ko"><?php esc_html_e('This code belongs to another website address.', 'yaab-analytics'); ?></span> <?php esc_html_e('In Yaab, check that the address of your site matches this WordPress site.', 'yaab-analytics'); ?></p>
+                    <?php elseif ($status === 'unreachable') : ?>
+                        <p><span class="yaab-ko"><?php esc_html_e('Yaab could not be reached right now.', 'yaab-analytics'); ?></span> <?php esc_html_e('Save again in a minute: your settings are kept.', 'yaab-analytics'); ?></p>
+                    <?php else : ?>
+                        <p><?php esc_html_e('After you save, Yaab checks your identifiers.', 'yaab-analytics'); ?></p>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
 
-        <p>
-            <a class="button button-primary button-hero" href="<?php echo yaab_analytics_app_url('/dashboard'); ?>" target="_blank" rel="noopener noreferrer">
-                <?php esc_html_e('Open my Yaab dashboard', 'yaab-analytics'); ?> &#8599;
-            </a>
-            <?php if (!$active) : ?>
-                <a class="button button-hero" href="<?php echo yaab_analytics_app_url('/tarifs'); ?>" target="_blank" rel="noopener noreferrer">
-                    <?php esc_html_e('Create a Yaab account', 'yaab-analytics'); ?> &#8599;
-                </a>
-            <?php endif; ?>
-        </p>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:900px;margin:18px 0 26px;">
-            <?php foreach (yaab_analytics_dashboard_links() as $link) : ?>
-                <a href="<?php echo yaab_analytics_app_url($link[1]); ?>" target="_blank" rel="noopener noreferrer"
-                   style="display:block;background:#fff;border:1px solid #c3c4c7;border-radius:6px;padding:14px 16px;text-decoration:none;color:#1d2327;">
-                    <strong style="display:block;font-size:14px;"><?php echo esc_html($link[0]); ?> &#8599;</strong>
-                    <span style="color:#646970;"><?php echo esc_html($link[2]); ?></span>
-                </a>
-            <?php endforeach; ?>
-        </div>
-
-        <h2><?php esc_html_e('Connection', 'yaab-analytics'); ?></h2>
-        <p><?php esc_html_e('Copy the tracking code and the collector URL shown in your Yaab dashboard (site settings). If you downloaded this plugin from your dashboard, they are already filled in.', 'yaab-analytics'); ?></p>
-
-        <form action="options.php" method="post">
-            <?php settings_fields('yaab_analytics_options_group'); ?>
-            <table class="form-table" role="presentation">
-                <tr>
-                    <th scope="row">
-                        <label for="yaab_tracking_code"><?php esc_html_e('Tracking code', 'yaab-analytics'); ?></label>
-                    </th>
-                    <td>
-                        <input
-                            type="text"
-                            name="yaab_tracking_code"
-                            id="yaab_tracking_code"
-                            value="<?php echo esc_attr(get_option('yaab_tracking_code', yaab_analytics_default_tracking_code())); ?>"
-                            class="regular-text"
-                            placeholder="<?php echo esc_attr__('e.g. a1b2c3d4…', 'yaab-analytics'); ?>"
-                        />
-                        <p class="description"><?php esc_html_e('Found in your Yaab dashboard, in your site settings. Leave empty to turn tracking off.', 'yaab-analytics'); ?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <label for="yaab_server_url"><?php esc_html_e('Collector URL', 'yaab-analytics'); ?></label>
-                    </th>
-                    <td>
-                        <input
-                            type="url"
-                            name="yaab_server_url"
-                            id="yaab_server_url"
-                            value="<?php echo esc_url(get_option('yaab_server_url', yaab_analytics_default_server_url())); ?>"
-                            class="regular-text"
-                            placeholder="https://t.yaab.fr"
-                        />
-                        <p class="description"><?php esc_html_e('The HTTPS address of the Yaab collector assigned to your site.', 'yaab-analytics'); ?></p>
-                    </td>
-                </tr>
-            </table>
-
-            <?php submit_button(__('Save changes', 'yaab-analytics')); ?>
-        </form>
-
-        <p style="color:#646970;">
+        <p style="color:#646970;margin-top:18px;">
             <?php
             printf(
                 /* translators: 1: link to the Yaab terms, 2: link to the Yaab privacy policy */
