@@ -4,7 +4,7 @@ Tags: tracking plan, tag manager, analytics, heatmap, funnels
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,10 @@ To count your visitors, this plugin uses Yaab, a service we run (yaab.fr). In pr
 5. The Yaab dashboard on yaab.fr: visitors, pages and traffic sources.
 
 == Changelog ==
+
+= 1.3.0 =
+* One-click connection: a "Connect to Yaab" button replaces copying the tracking code. Yaab asks you to confirm, then brings you back to WordPress. Entering the two identifiers by hand is still possible.
+* English WordPress sites are sent to yaab.net (account, billing and e-mails in English); other languages to yaab.fr.
 
 = 1.2.1 =
 * New 3-step connection page: create your Yaab account (free up to 500 views a month), copy the 2 identifiers, check. The plugin verifies the tracking code with Yaab.

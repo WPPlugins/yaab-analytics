@@ -1,7 +1,7 @@
 # French translation of Yaab Analytics.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yaab Analytics 1.2.1\n"
+"Project-Id-Version: Yaab Analytics 1.3.0\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -60,7 +60,7 @@ msgid "Open Yaab"
 msgstr "Ouvrir Yaab"
 
 msgid "Open my Yaab dashboard"
-msgstr "Ouvrir mon dashboard Yaab"
+msgstr "Ouvrir mon tableau de bord Yaab"
 
 msgid "Tracking is active."
 msgstr "Le suivi est actif."
@@ -78,16 +78,16 @@ msgid "Create a Yaab account"
 msgstr "Créer un compte Yaab"
 
 msgid "Copy the tracking code and the collector URL shown in your Yaab dashboard (site settings). If you downloaded this plugin from your dashboard, they are already filled in."
-msgstr "Copiez le code de suivi et l’adresse du collecteur affichés dans votre dashboard Yaab (réglages du site). Si vous avez téléchargé ce plugin depuis votre dashboard, ils sont déjà remplis."
+msgstr "Copiez le code de suivi et l’adresse du collecteur affichés dans votre tableau de bord Yaab (réglages du site). Si vous avez téléchargé cette extension depuis votre tableau de bord, ils sont déjà remplis."
 
 msgid "Tracking code"
 msgstr "Code de suivi"
 
 msgid "e.g. a1b2c3d4…"
-msgstr "ex : a1b2c3d4…"
+msgstr "ex : a1b2c3d4…"
 
 msgid "Found in your Yaab dashboard, in your site settings. Leave empty to turn tracking off."
-msgstr "À retrouver dans votre dashboard Yaab, dans les réglages de votre site. Laissez vide pour couper le suivi."
+msgstr "À retrouver dans votre tableau de bord Yaab, dans les réglages de votre site. Laissez vide pour couper le suivi."
 
 msgid "Collector URL"
 msgstr "Adresse du collecteur"
@@ -99,7 +99,7 @@ msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
 msgid "Yaab is an external service operated by the plugin author. See the %1$s and the %2$s."
-msgstr "Yaab est un service externe exploité par l’auteur du plugin. Consultez les %1$s et la %2$s."
+msgstr "Yaab est un service externe exploité par l’auteur de l’extension. Consultez les %1$s et la %2$s."
 
 msgid "terms of service"
 msgstr "conditions d’utilisation"
@@ -111,7 +111,7 @@ msgid "This site measures its audience with Yaab (https://yaab.fr). When you vis
 msgstr "Ce site mesure son audience avec Yaab (https://yaab.fr). Lorsque vous visitez une page, votre navigateur envoie à un serveur Yaab la page consultée, la source du trafic, les clics sur les éléments suivis, votre type d’appareil, votre navigateur, votre langue, votre localisation approximative et des identifiants pseudonymes de visiteur et de session. Ces identifiants sont conservés dans votre navigateur (localStorage)."
 
 msgid "No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included."
-msgstr "Plan de taggage sans code pour WordPress : Yaab scanne votre page, vous choisissez quoi suivre. Analytics, heatmap et entonnoirs inclus."
+msgstr "Plan de taggage sans code pour WordPress : Yaab scanne votre page, vous choisissez quoi suivre. Statistiques, heatmap et entonnoirs inclus."
 
 msgid "Your site is connected to Yaab"
 msgstr "Votre site est connecté à Yaab"
@@ -120,22 +120,22 @@ msgid "Tracking is active on every page of the public site."
 msgstr "Le suivi est actif sur toutes les pages du site public."
 
 msgid "Almost there: Yaab could not confirm your connection"
-msgstr "Presque terminé : Yaab n'a pas pu confirmer la connexion"
+msgstr "Presque terminé : Yaab n’a pas pu confirmer votre connexion"
 
 msgid "See step 3 below."
-msgstr "Voir l'étape 3 ci-dessous."
+msgstr "Voir l’étape 3 ci-dessous."
 
 msgid "Connect your site to Yaab in 3 steps"
 msgstr "Connectez votre site à Yaab en 3 étapes"
 
 msgid "About 2 minutes. Until this is done, nothing is added to your site."
-msgstr "Environ 2 minutes. Tant que ce n'est pas fini, rien n'est ajouté à votre site."
+msgstr "Environ 2 minutes. Tant que ce n’est pas fini, rien n’est ajouté à votre site."
 
 msgid "Create your Yaab account"
 msgstr "Créez votre compte Yaab"
 
 msgid "Free up to 500 views a month"
-msgstr "Gratuit jusqu'à 500 vues par mois"
+msgstr "Gratuit jusqu’à 500 vues par mois"
 
 msgid "No credit card needed. You can move to a paid plan at any time from your account if your site grows."
 msgstr "Sans carte bancaire. Vous pourrez passer à une offre payante à tout moment, depuis votre compte, si votre site grandit."
@@ -144,13 +144,13 @@ msgid "Create my free account"
 msgstr "Créer mon compte gratuit"
 
 msgid "I already have an account: log in"
-msgstr "J'ai déjà un compte : me connecter"
+msgstr "J’ai déjà un compte : me connecter"
 
 msgid "Copy your 2 identifiers here"
 msgstr "Copiez vos 2 identifiants ici"
 
 msgid "In Yaab, open your site, then Installation, WordPress tab: both values are there with a Copy button. If you downloaded this plugin from your Yaab dashboard, they are already filled in."
-msgstr "Dans Yaab, ouvrez votre site, puis Installation, onglet WordPress : les 2 valeurs s'y trouvent avec un bouton « Copier ». Si vous avez téléchargé cette extension depuis votre dashboard Yaab, elles sont déjà remplies."
+msgstr "Dans Yaab, ouvrez votre site, puis Installation, onglet WordPress : les 2 valeurs s’y trouvent avec un bouton « Copier ». Si vous avez téléchargé cette extension depuis votre tableau de bord Yaab, elles sont déjà remplies."
 
 msgid "Paste your tracking code"
 msgstr "Collez le code de suivi"
@@ -159,13 +159,13 @@ msgid "A string of letters and digits, 20 characters or more. Leave empty to tur
 msgstr "Une suite de lettres et de chiffres, 20 caractères ou plus. Laissez vide pour couper le suivi."
 
 msgid "The address starts with https:// and ends with yaab.fr."
-msgstr "L'adresse commence par https:// et finit par yaab.fr."
+msgstr "L’adresse commence par https:// et finit par yaab.fr."
 
 msgid "Save and test"
 msgstr "Enregistrer et tester"
 
 msgid "Check"
-msgstr "Validez"
+msgstr "Vérifiez"
 
 msgid "Valid"
 msgstr "Validé"
@@ -174,7 +174,7 @@ msgid "Code recognised by Yaab"
 msgstr "Code reconnu par Yaab"
 
 msgid "Your site needs more than 500 views a month? Paid plans are available at any time."
-msgstr "Votre site a besoin de plus de 500 vues par mois ? Les offres payantes sont disponibles à tout moment."
+msgstr "Votre site a besoin de plus de 500 vues par mois ? Les offres payantes sont disponibles à tout moment."
 
 msgid "See the plans"
 msgstr "Voir les offres"
@@ -183,19 +183,100 @@ msgid "Yaab does not know this tracking code."
 msgstr "Yaab ne connaît pas ce code de suivi."
 
 msgid "Copy it again from your Yaab dashboard, without spaces."
-msgstr "Copiez-le à nouveau depuis votre dashboard Yaab, sans espace."
+msgstr "Copiez-le à nouveau depuis votre tableau de bord Yaab, sans espace."
 
 msgid "This code belongs to another website address."
 msgstr "Ce code appartient à une autre adresse de site."
 
 msgid "In Yaab, check that the address of your site matches this WordPress site."
-msgstr "Dans Yaab, vérifiez que l'adresse de votre site correspond à ce site WordPress."
+msgstr "Dans Yaab, vérifiez que l’adresse de votre site correspond à ce site WordPress."
 
 msgid "Yaab could not be reached right now."
 msgstr "Yaab est injoignable pour le moment."
 
 msgid "Save again in a minute: your settings are kept."
-msgstr "Enregistrez à nouveau dans une minute : vos réglages sont conservés."
+msgstr "Enregistrez à nouveau dans une minute : vos réglages sont conservés."
 
 msgid "After you save, Yaab checks your identifiers."
-msgstr "Après l'enregistrement, Yaab vérifie vos identifiants."
+msgstr "Après l’enregistrement, Yaab vérifie vos identifiants."
+
+msgid "Yaab: Plan de taggage, Analytics, Heatmap & Entonnoirs"
+msgstr "Yaab : plan de taggage, statistiques, heatmap et entonnoirs"
+
+msgid "https://yaab.fr"
+msgstr "https://yaab.fr"
+
+msgid "You are not allowed to do this."
+msgstr "Vous n’avez pas l’autorisation de faire cela."
+
+msgid "The connection with Yaab did not complete. Please try again, or enter the two identifiers by hand below."
+msgstr "La connexion avec Yaab n’a pas abouti. Réessayez, ou saisissez les deux identifiants à la main ci-dessous."
+
+msgid "Connect your site"
+msgstr "Connectez votre site"
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "Yaab asks you to confirm, then brings you back here. Nothing to copy or paste."
+msgstr "Yaab vous demande de confirmer, puis vous ramène ici. Rien à copier-coller."
+
+msgid "Connect again"
+msgstr "Se reconnecter"
+
+msgid "Connect to Yaab"
+msgstr "Connecter à Yaab"
+
+msgid "Enter the 2 identifiers by hand instead"
+msgstr "Saisir les 2 identifiants à la main"
+
+msgid "Your site statistics, with nothing to install by hand"
+msgstr "Les statistiques de votre site, sans rien installer à la main"
+
+msgid "Yaab tells you how many people visit your site, where they come from, which pages they read and which buttons they click."
+msgstr "Yaab vous dit combien de personnes visitent votre site, d’où elles viennent, quelles pages elles lisent et sur quels boutons elles cliquent."
+
+msgid "It does not change your pages, your content or your theme."
+msgstr "Il ne modifie ni vos pages, ni vos contenus, ni votre thème."
+
+msgid "Preview of the Yaab dashboard: visits, page views, where visitors come from"
+msgstr "Aperçu du tableau de bord Yaab : visites, pages vues, provenance des visiteurs"
+
+msgid "What you get with Yaab"
+msgstr "Ce que vous obtenez avec Yaab"
+
+msgid "Visits by source"
+msgstr "Visites par source"
+
+msgid "Analytics"
+msgstr "Statistiques"
+
+msgid "Visitors, pages read, traffic sources. Clear figures."
+msgstr "Visiteurs, pages lues, sources de trafic. Des chiffres clairs."
+
+msgid "Tagging plan"
+msgstr "Plan de taggage"
+
+msgid "Add to cart button"
+msgstr "Bouton « Ajouter au panier »"
+
+msgid "Main menu"
+msgstr "Menu principal"
+
+msgid "Sign-up form"
+msgstr "Formulaire d’inscription"
+
+msgid "Yaab finds your buttons and forms. You tick the ones to follow."
+msgstr "Yaab trouve vos boutons et formulaires. Vous cochez ceux à suivre."
+
+msgid "The more a zone is clicked, the redder it gets."
+msgstr "Plus une zone est cliquée, plus elle est rouge."
+
+msgid "See the step where your visitors leave."
+msgstr "Voyez l’étape où vos visiteurs partent."
+
+msgid "About 2 minutes"
+msgstr "Environ 2 minutes"
+
+msgid "Until the connection is done, nothing is added to your site."
+msgstr "Tant que la connexion n’est pas faite, rien n’est ajouté à votre site."
