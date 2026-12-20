@@ -3,7 +3,7 @@
  * Plugin Name: Yaab: Plan de taggage, Analytics, Heatmap & Entonnoirs
  * Plugin URI: https://yaab.fr
  * Description: No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Yaab
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('YAAB_ANALYTICS_VERSION', '1.3.0');
+define('YAAB_ANALYTICS_VERSION', '1.3.1');
 // Main Yaab address: tracking script, cookie guard and the connection exchange. Only a local test install overrides it (wp-config.php).
 if (!defined('YAAB_ANALYTICS_APP_URL')) {
     define('YAAB_ANALYTICS_APP_URL', 'https://yaab.fr');
@@ -190,6 +190,15 @@ function yaab_analytics_app_base() {
     return untrailingslashit((string) apply_filters('yaab_analytics_app_base', $base));
 }
 
+/**
+ * Yaab-style external-link arrow (the square-and-arrow icon of the Yaab dashboard), used in the menu and on the connection page.
+ */
+function yaab_analytics_arrow_css() {
+    $icon = "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23000'><path d='M220,104a4,4,0,0,1-8,0V49.66l-73.16,73.17a4,4,0,0,1-5.66-5.66L206.34,44H152a4,4,0,0,1,0-8h64a4,4,0,0,1,4,4Zm-36,28a4,4,0,0,0-4,4v72a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4h72a4,4,0,0,0,0-8H48A12,12,0,0,0,36,80V208a12,12,0,0,0,12,12H176a12,12,0,0,0,12-12V136A4,4,0,0,0,184,132Z'/></svg>\")";
+    echo '<style>.yaab-ext{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-left:.3em;background:currentColor;-webkit-mask:' . $icon . ' center/contain no-repeat;mask:' . $icon . ' center/contain no-repeat}</style>';
+}
+add_action('admin_head', 'yaab_analytics_arrow_css');
+
 /** True when the administration is in English (the English Yaab site and screenshots are used). */
 function yaab_analytics_is_english() {
     $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
@@ -234,7 +243,7 @@ function yaab_analytics_add_admin_menu() {
     global $submenu;
     foreach (yaab_analytics_dashboard_links() as $link) {
         $submenu['yaab-analytics'][] = array(
-            $link[0] . ' <span aria-hidden="true">&#8599;</span>',
+            $link[0] . ' <span class="yaab-ext" aria-hidden="true"></span>',
             'manage_options',
             yaab_analytics_app_base() . $link[1],
         );
@@ -541,7 +550,7 @@ function yaab_analytics_options_page() {
                     <p><?php esc_html_e('Yaab tells you how many people visit your site, where they come from, which pages they read and which buttons they click.', 'yaab-analytics'); ?></p>
                     <p class="yaab-muted"><?php esc_html_e('It does not change your pages, your content or your theme.', 'yaab-analytics'); ?> <?php esc_html_e('Until the connection is done, nothing is added to your site.', 'yaab-analytics'); ?></p>
                 </div>
-                <img src="<?php echo esc_url(plugins_url(yaab_analytics_is_english() ? 'assets/analytics-overview.en.webp' : 'assets/analytics-overview.webp', __FILE__)); ?>" alt="<?php esc_attr_e('Preview of the Yaab dashboard: visits, page views, where visitors come from', 'yaab-analytics'); ?>" />
+                <img src="<?php echo esc_url(plugins_url(yaab_analytics_is_english() ? 'assets/analytics-overview.en.webp' : 'assets/analytics-overview.webp', __FILE__)); ?>" alt="<?php esc_attr_e('Preview of the Yaab chat: ask a question about your site and get the answer, here where visitors come from', 'yaab-analytics'); ?>" />
             </div>
         <?php endif; ?>
 
@@ -556,12 +565,12 @@ function yaab_analytics_options_page() {
                     <p><?php esc_html_e('No credit card needed. You can move to a paid plan at any time from your account if your site grows.', 'yaab-analytics'); ?></p>
                     <?php if (!$has_codes) : ?>
                         <a class="button button-primary button-hero" href="<?php echo yaab_analytics_app_url('/register'); ?>" target="_blank" rel="noopener noreferrer">
-                            <?php esc_html_e('Create my free account', 'yaab-analytics'); ?> &#8599;
+                            <?php esc_html_e('Create my free account', 'yaab-analytics'); ?> <span class="yaab-ext" aria-hidden="true"></span>
                         </a>
                         &nbsp;
                     <?php endif; ?>
                     <a class="button yaab-ghost" href="<?php echo yaab_analytics_app_url('/login'); ?>" target="_blank" rel="noopener noreferrer">
-                        <?php esc_html_e('I already have an account: log in', 'yaab-analytics'); ?> &#8599;
+                        <?php esc_html_e('I already have an account: log in', 'yaab-analytics'); ?> <span class="yaab-ext" aria-hidden="true"></span>
                     </a>
                 </div>
             </div>
@@ -616,19 +625,19 @@ function yaab_analytics_options_page() {
                     <?php if ($connected) : ?>
                         <p><span class="yaab-ok">&#10003; <?php esc_html_e('Code recognised by Yaab', 'yaab-analytics'); ?></span></p>
                         <a class="button button-primary button-hero" href="<?php echo yaab_analytics_app_url('/dashboard'); ?>" target="_blank" rel="noopener noreferrer">
-                            <?php esc_html_e('Open my Yaab dashboard', 'yaab-analytics'); ?> &#8599;
+                            <?php esc_html_e('Open my Yaab dashboard', 'yaab-analytics'); ?> <span class="yaab-ext" aria-hidden="true"></span>
                         </a>
                         <div class="yaab-links">
                             <?php foreach (yaab_analytics_dashboard_links() as $link) : ?>
                                 <a href="<?php echo yaab_analytics_app_url($link[1]); ?>" target="_blank" rel="noopener noreferrer">
-                                    <strong><?php echo esc_html($link[0]); ?> &#8599;</strong>
+                                    <strong><?php echo esc_html($link[0]); ?> <span class="yaab-ext" aria-hidden="true"></span></strong>
                                     <span><?php echo esc_html($link[2]); ?></span>
                                 </a>
                             <?php endforeach; ?>
                         </div>
                         <div class="yaab-upgrade">
                             <span><?php esc_html_e('Your site needs more than 500 views a month? Paid plans are available at any time.', 'yaab-analytics'); ?></span>
-                            <a class="button" href="<?php echo yaab_analytics_app_url('/tarifs'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('See the plans', 'yaab-analytics'); ?> &#8599;</a>
+                            <a class="button" href="<?php echo yaab_analytics_app_url('/tarifs'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('See the plans', 'yaab-analytics'); ?> <span class="yaab-ext" aria-hidden="true"></span></a>
                         </div>
                     <?php elseif ($status === 'invalid') : ?>
                         <p><span class="yaab-ko"><?php esc_html_e('Yaab does not know this tracking code.', 'yaab-analytics'); ?></span> <?php esc_html_e('Copy it again from your Yaab dashboard, without spaces.', 'yaab-analytics'); ?></p>
@@ -720,7 +729,7 @@ function yaab_analytics_enqueue_script() {
         return;
     }
 
-    wp_enqueue_script('yaab-analytics', 'https://yaab.fr/v1/track.min.js', array(), YAAB_ANALYTICS_VERSION, false);
+    wp_enqueue_script('yaab-analytics', yaab_analytics_app_base() . '/v1/track.min.js', array(), YAAB_ANALYTICS_VERSION, false);
 }
 add_action('wp_enqueue_scripts', 'yaab_analytics_enqueue_script');
 

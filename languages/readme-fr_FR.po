@@ -1,0 +1,219 @@
+# French translation of the Yaab readme (plugin page).
+msgid ""
+msgstr ""
+"Project-Id-Version: Yaab readme 1.3.1\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "No-code tracking plan for WordPress: Yaab scans your page, you pick what to track. Analytics, heatmap and funnels included."
+msgstr "Plan de taggage sans code pour WordPress : Yaab scanne votre page, vous choisissez quoi suivre. Statistiques, heatmap et entonnoirs inclus."
+
+msgid "Yaab: Tracking Plan, Analytics, Heatmap &amp; Funnels"
+msgstr "Yaab : plan de taggage, statistiques, heatmap &amp; entonnoirs"
+
+msgid "<a href=\"https://yaab.net\">Yaab</a> is a simple analytics service built around a <strong>no-code tracking plan</strong>: it scans your pages, you pick the buttons, forms and links worth following, and Yaab does the tagging. It also shows how many people visit your site, where they come from, where they get stuck, and whether they become customers. This plugin connects your WordPress site to it, without editing your theme or pasting code."
+msgstr "<a href=\"https://yaab.fr\">Yaab</a> est un outil de statistiques simple, construit autour d’un <strong>plan de taggage sans code</strong> : il scanne vos pages, vous choisissez les boutons, formulaires et liens à suivre, et Yaab s’occupe du taggage. Il vous montre aussi combien de personnes visitent votre site, d’où elles viennent, où elles bloquent et si elles deviennent clientes. Cette extension connecte votre site WordPress à Yaab, sans modifier votre thème ni coller de code."
+
+msgid "Privacy policy: <a href=\"https://yaab.net/confidentialite\">yaab.fr/confidentialite</a>"
+msgstr "Politique de confidentialité : <a href=\"https://yaab.fr/confidentialite\">yaab.fr/confidentialite</a>"
+
+msgid "Terms of service: <a href=\"https://yaab.net/cgv\">yaab.fr/cgv</a>"
+msgstr "Conditions d’utilisation : <a href=\"https://yaab.fr/cgv\">yaab.fr/cgv</a>"
+
+msgid "Service: <a href=\"https://yaab.net\">yaab.fr</a>"
+msgstr "Service : <a href=\"https://yaab.fr\">yaab.fr</a>"
+
+msgid "<strong>Click tracking</strong>: see which buttons and links get clicked, and what each one brings."
+msgstr "<strong>Suivi des clics</strong> : voyez quels boutons et liens sont cliqués, et ce que chacun rapporte."
+
+msgid "<strong>Tracking plan, without code</strong>: Yaab scans your page, you pick the buttons, forms and links to follow, and it sets up the tagging for you. No tag manager, no developer. <a href=\"https://yaab.net/plan-de-taggage\">See how</a>."
+msgstr "<strong>Plan de taggage, sans code</strong> : Yaab scanne votre page, vous choisissez les boutons, formulaires et liens à suivre, et il met en place le taggage pour vous. Sans gestionnaire de balises, sans développeur. <a href=\"https://yaab.fr/plan-de-taggage\">Voir comment</a>."
+
+msgid "Yes. The French translation is bundled and is used automatically when your WordPress language is French."
+msgstr "Oui. La traduction française est incluse et s’active automatiquement quand WordPress est en français."
+
+msgid "Empty the tracking code field and save, or deactivate the plugin."
+msgstr "Videz le champ du code de suivi et enregistrez, ou désactivez l’extension."
+
+msgid "No. It only stores your public tracking code and your collector URL."
+msgstr "Non. Il enregistre uniquement votre code de suivi public et l’adresse de votre collecteur."
+
+msgid "In your Yaab dashboard (yaab.net, or yaab.fr in French), where you can also ask the chat questions. The Yaab menu in WordPress and the admin bar shortcut open it in a new tab."
+msgstr "Dans votre tableau de bord Yaab (yaab.fr, ou yaab.net en anglais), où vous pouvez aussi poser vos questions au chat. Le menu Yaab dans WordPress et le raccourci de la barre d’administration l’ouvrent dans un nouvel onglet."
+
+msgid "Yes. Your site is linked to your account when you click **Connect to Yaab**. There is a free plan (up to 500 views a month)."
+msgstr "Oui. Votre site est relié à votre compte quand vous cliquez sur **Connecter à Yaab**. Il existe une offre gratuite (jusqu’à 500 vues par mois)."
+
+msgid "Is the plugin available in French?"
+msgstr "Existe-t-il une version française de l’extension ?"
+
+msgid "How do I turn tracking off?"
+msgstr "Comment désactiver le suivi ?"
+
+msgid "Does the plugin contain API keys?"
+msgstr "Y a-t-il des clés d’API dans l’extension ?"
+
+msgid "Where do I see my statistics?"
+msgstr "Où voir mes statistiques ?"
+
+msgid "Do I need a Yaab account?"
+msgstr "Ai-je besoin d’un compte Yaab ?"
+
+msgid "Use the <strong>Open my Yaab dashboard</strong> button to see your statistics."
+msgstr "Utilisez le bouton <strong>Ouvrir mon tableau de bord Yaab</strong> pour voir vos statistiques."
+
+msgid "If the fields are empty, enter the tracking code and the collector URL shown in your Yaab dashboard, then save."
+msgstr "Si les champs sont vides, saisissez le code de suivi et l’adresse du collecteur affichés dans votre tableau de bord Yaab, puis enregistrez."
+
+msgid "Open the <strong>Yaab</strong> menu in the WordPress administration."
+msgstr "Ouvrez le menu <strong>Yaab</strong> dans l’administration de WordPress."
+
+msgid "Install and activate the plugin (or upload the ZIP downloaded from your Yaab dashboard, which is already configured for your site)."
+msgstr "Installez et activez l’extension (ou téléversez le ZIP téléchargé depuis votre tableau de bord Yaab, déjà configuré pour votre site)."
+
+msgid "A Yaab account is required (free up to 500 views a month, no credit card). Nothing is added to your site until you connect it."
+msgstr "Un compte Yaab est nécessaire (gratuit jusqu’à 500 vues par mois, sans carte bancaire). Rien n’est ajouté à votre site tant que vous ne l’avez pas connecté."
+
+msgid "<strong>What the plugin adds to WordPress</strong>"
+msgstr "<strong>Ce que l’extension ajoute à WordPress</strong>"
+
+msgid "<strong>What you get with Yaab</strong>"
+msgstr "<strong>Ce que vous obtenez avec Yaab</strong>"
+
+msgid "English and French interface."
+msgstr "Interface en anglais et en français."
+
+msgid "Suggested text for your site's privacy policy (Settings &gt; Privacy)."
+msgstr "Texte suggéré pour la politique de confidentialité de votre site (Réglages &gt; Confidentialité)."
+
+msgid "The tracking script, added to every page of your site once you enter your tracking code and collector URL. If you download the plugin from your Yaab dashboard, both are already filled in."
+msgstr "Le script de suivi, ajouté à chaque page de votre site dès que vous saisissez votre code de suivi et l’adresse du collecteur. Si vous téléchargez l’extension depuis votre tableau de bord Yaab, les deux sont déjà remplis."
+
+msgid "A connection page showing whether tracking is active."
+msgstr "Une page de connexion qui indique si le suivi est actif."
+
+msgid "A <strong>Yaab</strong> menu in the WordPress administration, and a <strong>Yaab</strong> shortcut in the top admin bar, that open your Yaab dashboard in one click (tracking plan, statistics, clicks, heatmap, funnels)."
+msgstr "Un menu <strong>Yaab</strong> dans l’administration de WordPress, et un raccourci <strong>Yaab</strong> dans la barre d’administration, qui ouvrent votre tableau de bord Yaab en un clic (plan de taggage, statistiques, clics, heatmap, entonnoirs)."
+
+msgid "<strong>Free plan available</strong>: <a href=\"https://yaab.net/tarifs\">see the plans</a>."
+msgstr "<strong>Offre gratuite disponible</strong> : <a href=\"https://yaab.fr/tarifs\">voir les offres</a>."
+
+msgid "<strong>Privacy</strong>: see the <a href=\"https://yaab.net/confidentialite\">privacy policy</a> for what is collected and for how long."
+msgstr "<strong>Confidentialité</strong> : consultez la <a href=\"https://yaab.fr/confidentialite\">politique de confidentialité</a> pour savoir ce qui est collecté et pendant combien de temps."
+
+msgid "<strong>Funnels</strong>: follow a path (for example product page, cart, order) and find the step where visitors leave."
+msgstr "<strong>Entonnoirs</strong> : suivez un parcours (par exemple fiche produit, panier, commande) et trouvez l’étape où vos visiteurs partent."
+
+msgid "<strong>Heatmap</strong>: see where visitors click and how far they scroll on each page."
+msgstr "<strong>Heatmap</strong> : voyez où vos visiteurs cliquent et jusqu’où ils défilent sur chaque page."
+
+msgid "<strong>Visitors and pages</strong>: how many people visit, which pages they read, where they come from (search, social networks, direct, other sites)."
+msgstr "<strong>Visiteurs et pages</strong> : combien de personnes visitent votre site, quelles pages elles lisent, d’où elles viennent (recherche, réseaux sociaux, accès direct, autres sites)."
+
+msgid "External services"
+msgstr "Services externes"
+
+msgid "To count your visitors, this plugin uses Yaab, a service we run (yaab.fr). In practice: when someone visits your site, their browser sends a few details about the visit to Yaab."
+msgstr "Pour compter vos visiteurs, cette extension fait appel à Yaab, un service que nous exploitons (yaab.fr). Concrètement : quand quelqu’un visite votre site, son navigateur envoie à Yaab quelques informations sur sa visite."
+
+msgid "<strong>What is sent, for each visit:</strong> the page viewed, where the visitor came from, clicks on the buttons you track, device and browser type, language, and approximate country, region and city. The visitor also gets an anonymous number, kept in their browser, so they can be recognised from one page to the next. No name, no email."
+msgstr "<strong>Ce qui est envoyé, pour chaque visite :</strong> la page vue, d’où le visiteur arrive, les clics sur les boutons que vous suivez, le type d’appareil et de navigateur, la langue, le pays, la région et la ville (approximatifs). Le visiteur reçoit aussi un numéro anonyme, gardé dans son navigateur, qui permet de le reconnaître d’une page à l’autre. Aucun nom, aucun e-mail."
+
+msgid "<strong>When:</strong> on every page of your site, as soon as the plugin is set up (once you enter your tracking code). Until then, nothing is sent."
+msgstr "<strong>Quand :</strong> sur chaque page de votre site, dès que l’extension est configurée (en renseignant votre code de suivi). Tant que ce n’est pas fait, rien n’est envoyé."
+
+msgid "<strong>If you use the Yaab cookie banner:</strong> your site checks from time to time (at most every 10 minutes) whether the banner is on. This check only sends your tracking code and your site address, no visitor data."
+msgstr "<strong>Si vous utilisez le bandeau de cookies Yaab :</strong> votre site vérifie de temps en temps (au plus toutes les 10 minutes) si le bandeau est activé. Cette vérification n’envoie que votre code de suivi et l’adresse de votre site, aucune donnée de visiteur."
+
+msgid "<strong>From the WordPress admin:</strong> its menus and buttons are links to yaab.fr (yaab.net if your WordPress is in English). When you click “Connect to Yaab”, you confirm on Yaab, then the plugin sends a one-time code to yaab.fr to receive your tracking code. Nothing else is sent."
+msgstr "<strong>Depuis l’administration WordPress :</strong> ses menus et boutons sont des liens vers yaab.fr (yaab.net si votre WordPress est en anglais). Quand vous cliquez sur « Connecter à Yaab », vous confirmez sur Yaab, puis l’extension envoie un code à usage unique à yaab.fr pour recevoir votre code de suivi. Rien d’autre n’est envoyé."
+
+msgid "Screenshots added; links in the readme are now clickable."
+msgstr "Ajout de captures d’écran ; les liens du fichier readme sont maintenant cliquables."
+
+msgid "Clearer plugin name and description (analytics, heatmap, funnels, tracking plan)."
+msgstr "Nom et description de l’extension plus clairs (statistiques, heatmap, entonnoirs, plan de taggage)."
+
+msgid "The \"Tracking studio\" link is now called \"Tracking plan\"."
+msgstr "Le lien « Tracking studio » s’appelle maintenant « Plan de taggage »."
+
+msgid "New first screenshot showing the plugin inside WordPress."
+msgstr "Nouvelle première capture d’écran, qui montre l’extension dans WordPress."
+
+msgid "The tracking plan comes first in the name, description, menu and screenshots."
+msgstr "Le plan de taggage passe en premier dans le nom, la description, le menu et les captures d’écran."
+
+msgid "First release."
+msgstr "Première version."
+
+msgid "The settings page moved from Settings &gt; Yaab Analytics to the new Yaab menu."
+msgstr "La page de réglages passe de Réglages &gt; Yaab Analytics au nouveau menu Yaab."
+
+msgid "New: French translation bundled; all texts are now translatable."
+msgstr "Nouveau : traduction française incluse ; tous les textes sont maintenant traduisibles."
+
+msgid "New: suggested privacy policy text."
+msgstr "Nouveau : texte suggéré pour la politique de confidentialité."
+
+msgid "New: connection status on the settings page."
+msgstr "Nouveau : état de la connexion sur la page de réglages."
+
+msgid "New: \"Yaab\" shortcut in the admin bar and \"Open Yaab\" link in the plugins list."
+msgstr "Nouveau : raccourci « Yaab » dans la barre d’administration et lien « Ouvrir Yaab » dans la liste des extensions."
+
+msgid "New: \"Yaab\" menu in the WordPress administration, with direct links to your Yaab dashboard (tracking plan, statistics, clicks, heatmap, funnels)."
+msgstr "Nouveau : menu « Yaab » dans l’administration de WordPress, avec des liens directs vers votre tableau de bord Yaab (plan de taggage, statistiques, clics, heatmap, entonnoirs)."
+
+msgid "Visits from logged-in administrators are no longer counted."
+msgstr "Les visites des administrateurs et administratrices connectés ne sont plus comptées."
+
+msgid "The protection script loads first in the <code>&lt;head&gt;</code> and the <code>&lt;script src&gt;</code> tags of known services are rewritten automatically. Nothing to configure."
+msgstr "Le script de protection se charge en premier dans le <code>&lt;head&gt;</code>, et les balises <code>&lt;script src&gt;</code> des services connus sont réécrites automatiquement. Rien à configurer."
+
+msgid "Cookie banner: when it is switched on in Yaab, third-party service scripts (Google Tag Manager, Analytics, Clarity, Hotjar, advertising pixels, social network widgets) only run after the visitor accepts."
+msgstr "Bandeau de cookies : lorsqu’il est activé dans Yaab, les scripts de services tiers (Google Tag Manager, Analytics, Clarity, Hotjar, pixels publicitaires, widgets de réseaux sociaux) ne s’exécutent qu’une fois le consentement du visiteur donné."
+
+msgid "New 3-step connection page: create your Yaab account (free up to 500 views a month), copy the 2 identifiers, check. The plugin verifies the tracking code with Yaab."
+msgstr "Nouvelle page de connexion en 3 étapes : créez votre compte Yaab (gratuit jusqu’à 500 vues par mois), copiez les 2 identifiants, vérifiez. L’extension vérifie le code de suivi auprès de Yaab."
+
+msgid "One-click connection: a \"Connect to Yaab\" button replaces copying the tracking code. Yaab asks you to confirm, then brings you back to WordPress. Entering the two identifiers by hand is still possible."
+msgstr "Connexion en un clic : un bouton « Connecter à Yaab » remplace la copie du code de suivi. Yaab vous demande de confirmer, puis vous ramène dans WordPress. Saisir les deux identifiants à la main reste possible."
+
+msgid "English WordPress sites are sent to yaab.net (account, billing and e-mails in English); other languages to yaab.fr."
+msgstr "Les sites WordPress en anglais sont dirigés vers yaab.net (compte, facturation et e-mails en anglais) ; les autres langues vers yaab.fr."
+
+msgid "The Yaab menu in WordPress: the connection page. Create your account (free up to 500 views a month), connect your site in one click, then check. The picture shows the Yaab chat answering a question."
+msgstr "Le menu Yaab dans WordPress : la page de connexion. Créez votre compte (gratuit jusqu’à 500 vues par mois), connectez votre site en un clic, puis validez. L’image montre le chat Yaab qui répond à une question."
+
+msgid "The Yaab chat on yaab.net (not inside WordPress): ask a question about your site in plain words and get the answer, here where your visitors come from."
+msgstr "Le chat Yaab sur yaab.fr (hors de WordPress) : posez une question sur votre site avec vos mots et obtenez la réponse, ici la provenance de vos visiteurs."
+
+msgid "The Yaab dashboard on yaab.net: visitors, pages and traffic sources."
+msgstr "Le tableau de bord Yaab sur yaab.fr : visiteurs, pages et sources de trafic."
+
+msgid "The Yaab dashboard on yaab.net: which buttons and links your visitors click."
+msgstr "Le tableau de bord Yaab sur yaab.fr : sur quels boutons et liens vos visiteurs cliquent."
+
+msgid "The Yaab dashboard on yaab.net: funnels, to find the step where visitors leave."
+msgstr "Le tableau de bord Yaab sur yaab.fr : entonnoirs, pour trouver l’étape où vos visiteurs partent."
+
+msgid "[Yaab](https://yaab.net) is a simple analytics service you can talk to: ask in plain words where your visitors come from or what they click, and Yaab answers. It is built around a **no-code tracking plan**: it scans your pages, you pick the buttons, forms and links worth following, and Yaab does the tagging. This plugin connects your WordPress site to it in one click, without editing your theme or pasting code."
+msgstr "[Yaab](https://yaab.fr) est un service de statistiques auquel vous pouvez parler : demandez avec vos mots d’où viennent vos visiteurs ou sur quoi ils cliquent, et Yaab répond. Il repose sur un **plan de taggage sans code** : il scanne vos pages, vous choisissez les boutons, formulaires et liens à suivre, et Yaab met en place le taggage. Cette extension y connecte votre site WordPress en un clic, sans modifier votre thème ni coller de code."
+
+msgid "* A connection page with a **Connect to Yaab** button: you confirm on Yaab and come back to WordPress, connected. Nothing to copy or paste. It also shows whether tracking is active."
+msgstr "* Une page de connexion avec un bouton **Connecter à Yaab** : vous confirmez sur Yaab et vous revenez dans WordPress, connecté. Rien à copier-coller. Elle indique aussi si le suivi est actif."
+
+msgid "* The tracking script, added to every page of your site once your site is connected. You can still enter the tracking code and the collector URL by hand, and if you download the plugin from your Yaab dashboard, both are already filled in."
+msgstr "* Le script de suivi, ajouté à chaque page de votre site une fois votre site connecté. Vous pouvez toujours saisir le code de suivi et l’adresse du collecteur à la main, et si vous téléchargez l’extension depuis votre tableau de bord Yaab, les deux sont déjà remplis."
+
+msgid "To count your visitors, this plugin uses Yaab, a service we run (yaab.fr, and yaab.net for the English site)."
+msgstr "Pour compter vos visiteurs, cette extension utilise Yaab, un service que nous exploitons (yaab.fr, et yaab.net pour le site en anglais)."
+
+msgid "**When:** on every page of your site, as soon as the plugin is set up (once your site is connected)."
+msgstr "**Quand :** sur chaque page de votre site, dès que l’extension est configurée (une fois votre site connecté)."
+
+msgid "* **Chat**: ask a question about your site (where visitors come from, which pages they read, what they click) and get the answer, with a figure or a chart. Available in English and French."
+msgstr "* **Chat** : posez une question sur votre site (d’où viennent les visiteurs, quelles pages ils lisent, sur quoi ils cliquent) et obtenez la réponse, avec un chiffre ou un graphique. Disponible en français et en anglais."

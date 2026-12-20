@@ -239,8 +239,8 @@ msgstr "Yaab vous dit combien de personnes visitent votre site, d’où elles vi
 msgid "It does not change your pages, your content or your theme."
 msgstr "Il ne modifie ni vos pages, ni vos contenus, ni votre thème."
 
-msgid "Preview of the Yaab dashboard: visits, page views, where visitors come from"
-msgstr "Aperçu du tableau de bord Yaab : visites, pages vues, provenance des visiteurs"
+msgid "Preview of the Yaab chat: ask a question about your site and get the answer, here where visitors come from"
+msgstr "Aperçu du chat Yaab : posez une question sur votre site et obtenez la réponse, ici la provenance des visiteurs"
 
 msgid "What you get with Yaab"
 msgstr "Ce que vous obtenez avec Yaab"

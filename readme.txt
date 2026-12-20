@@ -2,9 +2,9 @@
 Contributors: paniz
 Tags: tracking plan, tag manager, analytics, heatmap, funnels
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,44 +12,45 @@ No-code tracking plan for WordPress: Yaab scans your page, you pick what to trac
 
 == Description ==
 
-[Yaab](https://yaab.fr) is a simple analytics service built around a **no-code tracking plan**: it scans your pages, you pick the buttons, forms and links worth following, and Yaab does the tagging. It also shows how many people visit your site, where they come from, where they get stuck, and whether they become customers. This plugin connects your WordPress site to it, without editing your theme or pasting code.
+[Yaab](https://yaab.net) is a simple analytics service you can talk to: ask in plain words where your visitors come from or what they click, and Yaab answers. It is built around a **no-code tracking plan**: it scans your pages, you pick the buttons, forms and links worth following, and Yaab does the tagging. This plugin connects your WordPress site to it in one click, without editing your theme or pasting code.
 
 **What you get with Yaab**
 
-* **Tracking plan, without code**: Yaab scans your page, you pick the buttons, forms and links to follow, and it sets up the tagging for you. No tag manager, no developer. [See how](https://yaab.fr/plan-de-taggage).
+* **Chat**: ask a question about your site (where visitors come from, which pages they read, what they click) and get the answer, with a figure or a chart. Available in English and French.
+* **Tracking plan, without code**: Yaab scans your page, you pick the buttons, forms and links to follow, and it sets up the tagging for you. No tag manager, no developer. [See how](https://yaab.net/plan-de-taggage).
 * **Visitors and pages**: how many people visit, which pages they read, where they come from (search, social networks, direct, other sites).
 * **Click tracking**: see which buttons and links get clicked, and what each one brings.
 * **Heatmap**: see where visitors click and how far they scroll on each page.
 * **Funnels**: follow a path (for example product page, cart, order) and find the step where visitors leave.
-* **Privacy**: see the [privacy policy](https://yaab.fr/confidentialite) for what is collected and for how long.
-* **Free plan available**: [see the plans](https://yaab.fr/tarifs).
+* **Privacy**: see the [privacy policy](https://yaab.net/confidentialite) for what is collected and for how long.
+* **Free plan available**: [see the plans](https://yaab.net/tarifs).
 
 **What the plugin adds to WordPress**
 
 * A **Yaab** menu in the WordPress administration, and a **Yaab** shortcut in the top admin bar, that open your Yaab dashboard in one click (tracking plan, statistics, clicks, heatmap, funnels).
-* A connection page showing whether tracking is active.
-* The tracking script, added to every page of your site once you enter your tracking code and collector URL. If you download the plugin from your Yaab dashboard, both are already filled in.
+* A connection page with a **Connect to Yaab** button: you confirm on Yaab and come back to WordPress, connected. Nothing to copy or paste. It also shows whether tracking is active.
+* The tracking script, added to every page of your site once your site is connected. You can still enter the tracking code and the collector URL by hand, and if you download the plugin from your Yaab dashboard, both are already filled in.
 * Suggested text for your site's privacy policy (Settings > Privacy).
 * English and French interface.
 
-A Yaab account is required. Nothing is added to your site until you enter your tracking code and collector URL in the plugin settings.
+A Yaab account is required (free up to 500 views a month, no credit card). Nothing is added to your site until you connect it.
 
 == Installation ==
 
 1. Install and activate the plugin (or upload the ZIP downloaded from your Yaab dashboard, which is already configured for your site).
 2. Open the **Yaab** menu in the WordPress administration.
-3. If the fields are empty, enter the tracking code and the collector URL shown in your Yaab dashboard, then save.
-4. Use the **Open my Yaab dashboard** button to see your statistics.
+3. Create your free Yaab account if you do not have one, then click **Connect to Yaab**. Confirm on Yaab: you come back to WordPress, connected. (If you prefer, open "Enter the 2 identifiers by hand" and paste the tracking code and the collector URL shown in your Yaab dashboard.)
+4. Use the **Open my Yaab dashboard** button to see your statistics and ask the chat your first question.
 
 == Frequently Asked Questions ==
 
 = Do I need a Yaab account? =
 
-Yes. The tracking code and the collector URL come from your Yaab dashboard. There is a free plan.
+Yes. Your site is linked to your account when you click **Connect to Yaab**. There is a free plan (up to 500 views a month).
 
 = Where do I see my statistics? =
 
-On yaab.fr, in your Yaab dashboard. The Yaab menu in WordPress and the admin bar shortcut open it in a new tab.
+In your Yaab dashboard (yaab.net, or yaab.fr in French), where you can also ask the chat questions. The Yaab menu in WordPress and the admin bar shortcut open it in a new tab.
 
 = Does the plugin contain API keys? =
 
@@ -65,29 +66,34 @@ Yes. The French translation is bundled and is used automatically when your WordP
 
 == External services ==
 
-To count your visitors, this plugin uses Yaab, a service we run (yaab.fr). In practice: when someone visits your site, their browser sends a few details about the visit to Yaab.
+To count your visitors, this plugin uses Yaab, a service we run (yaab.fr, and yaab.net for the English site). In practice: when someone visits your site, their browser sends a few details about the visit to Yaab.
 
 **What is sent, for each visit:** the page viewed, where the visitor came from, clicks on the buttons you track, device and browser type, language, and approximate country, region and city. The visitor also gets an anonymous number, kept in their browser, so they can be recognised from one page to the next. No name, no email.
 
-**When:** on every page of your site, as soon as the plugin is set up (once you enter your tracking code). Until then, nothing is sent.
+**When:** on every page of your site, as soon as the plugin is set up (once your site is connected). Until then, nothing is sent.
 
 **If you use the Yaab cookie banner:** your site checks from time to time (at most every 10 minutes) whether the banner is on. This check only sends your tracking code and your site address, no visitor data.
 
-**From the WordPress admin:** the plugin sends nothing. Its menus and buttons are just links to yaab.fr.
+**From the WordPress admin:** its menus and buttons are links to yaab.fr (yaab.net if your WordPress is in English). When you click “Connect to Yaab”, you confirm on Yaab, then the plugin sends a one-time code to yaab.fr to receive your tracking code. Nothing else is sent.
 
-* Service: [yaab.fr](https://yaab.fr)
-* Terms of service: [yaab.fr/cgv](https://yaab.fr/cgv)
-* Privacy policy: [yaab.fr/confidentialite](https://yaab.fr/confidentialite)
+* Service: [yaab.fr](https://yaab.fr) (French) and [yaab.net](https://yaab.net) (English)
+* Terms of service: [yaab.fr/cgv](https://yaab.fr/cgv), [yaab.net/cgv](https://yaab.net/cgv)
+* Privacy policy: [yaab.fr/confidentialite](https://yaab.fr/confidentialite), [yaab.net/confidentialite](https://yaab.net/confidentialite)
 
 == Screenshots ==
 
-1. The Yaab menu in WordPress: the 3-step connection page. Create your account (free up to 500 views a month), copy your 2 identifiers, then check.
-2. The Yaab dashboard on yaab.fr (not inside WordPress): the tracking plan, where Yaab scans your page and you choose what to track, with no code.
-3. The Yaab dashboard on yaab.fr: heatmap of where visitors click and how far they scroll.
-4. The Yaab dashboard on yaab.fr: funnels, to find the step where visitors leave.
-5. The Yaab dashboard on yaab.fr: visitors, pages and traffic sources.
+1. The Yaab menu in WordPress: the connection page. Create your account (free up to 500 views a month), connect your site in one click, then check. The picture shows the Yaab chat answering a question.
+2. The Yaab chat on yaab.net (not inside WordPress): ask a question about your site in plain words and get the answer, here where your visitors come from.
+3. The Yaab dashboard on yaab.net: visitors, pages and traffic sources.
+4. The Yaab dashboard on yaab.net: which buttons and links your visitors click.
+5. The Yaab dashboard on yaab.net: funnels, to find the step where visitors leave.
 
 == Changelog ==
+
+= 1.3.1 =
+* English WordPress sites now load the tracking script from yaab.net instead of yaab.fr.
+* New connection-page picture: the Yaab chat answering a question (separate English and French images), and Yaab-style link arrows.
+* Tested with WordPress 7.2 and PHP 7.4 to 8.5.
 
 = 1.3.0 =
 * One-click connection: a "Connect to Yaab" button replaces copying the tracking code. Yaab asks you to confirm, then brings you back to WordPress. Entering the two identifiers by hand is still possible.
